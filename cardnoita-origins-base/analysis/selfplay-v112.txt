@@ -1,0 +1,3 @@
+﻿HP40 normal vs normal | you 35 foe 44 draw 1 | turns avg 8.1 (5-11) | think you 69ms foe 76ms per match | wall 11657ms | emptyYou 0 emptyFoe 0 | reasons {"hp":79,"erosion":1} | phases {"develop":80,"mature":80,"deathmatch":3}
+HP40 normal vs easy   | you 46 foe 32 draw 2 | turns avg 8.3 (5-11) | think you 71ms foe 14ms per match | wall 6859ms | emptyYou 0 emptyFoe 0 | reasons {"hp":80} | phases {"develop":80,"mature":80,"deathmatch":6}
+HP40 hard   vs normal | you 35 foe 41 draw 4 | turns avg 8.1 (5-11) | think you 77ms foe 42ms per match | wall 9605ms | emptyYou 0 emptyFoe 0 | reasons {"hp":80} | phases {"develop":80,"mature":80,"deathmatch":3}

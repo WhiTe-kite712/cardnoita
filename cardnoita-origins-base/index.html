@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Cardnoita · 指令魔杖·起源</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23e8bd76'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="duel.css">
+</head>
+<body data-screen="title">
+<div class="bg-aurora" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ================================================================== -->
+<!-- 标题页                                                               -->
+<!-- ================================================================== -->
+<section id="titleScreen" class="screen title-screen" aria-label="Cardnoita 指令魔杖·起源 标题页">
+  <header class="title-top">
+    <div class="brand-mini">
+      <span class="brand-rune">✦</span>
+      <span class="brand-mini-name">CARDNOITA</span>
+      <span class="brand-mini-sub">ARCANA / COMPILER</span>
+    </div>
+    <div class="title-top-actions">
+      <span class="title-record" id="titleRecord">尚无战绩</span>
+      <button type="button" class="icon-btn js-sound" aria-pressed="true" title="音效：开">♪</button>
+      <button type="button" class="btn ghost small" id="titleCodexBtn">图鉴</button>
+      <button type="button" class="btn ghost small" id="titleDecksBtn">卡组</button>
+      <button type="button" class="btn ghost small" id="titleRulesBtn">规则书</button>
+    </div>
+  </header>
+
+  <div class="title-sigil" aria-hidden="true">
+    <div class="sigil-ring r1"></div>
+    <div class="sigil-ring r2"></div>
+    <div class="sigil-ring r3"></div>
+    <div class="sigil-core">✦</div>
+  </div>
+
+  <main class="title-main">
+    <div class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span>A DUELLING GAME OF WANDS &amp; CODE<span class="eyebrow-line"></span></div>
+      <h1 class="hero-title" aria-label="Cardnoita">CARD<span class="hero-title-thin">NOITA</span></h1>
+      <div class="hero-sub">
+        <span class="hero-sub-cn">指令魔杖·起源</span>
+        <span class="hero-sub-line"></span>
+<span class="version-tag">基础版</span>
+      </div>
+      <p class="hero-lead">
+        把卡牌编成程序，让魔杖从左到右读取。<br>
+        同一时刻下的两条指令并行生效——<strong>先算清时间轴，再落子。</strong><br>
+        全新<strong>即时法术</strong>无需魔杖：拖出手牌区，立刻释放。
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary big" id="startBtn">
+          <span class="btn-glyph">▶</span>
+          <span class="btn-text">开始对决<small>VS 镜影术士</small></span>
+        </button>
+        <button type="button" class="btn ghost big" id="heroRulesBtn">研读规则</button>
+      </div>
+      <div class="title-deck-line">
+        <span class="deck-line-dot"></span>
+        <span>当前卡组</span>
+        <b id="titleDeckName">标准卡组</b>
+        <span class="deck-line-sep">/</span>
+        <span id="titleDeckCount">25 张</span>
+        <span class="deck-line-sep">/</span>
+        <span id="titleDeckQuick">即时 5</span>
+        <button type="button" class="deck-line-edit" id="titleDeckEditBtn">调整</button>
+      </div>
+
+      <div class="difficulty-picker">
+        <span class="picker-label">对手强度<small>DIFFICULTY</small></span>
+        <div class="segmented" id="difficultySeg" role="radiogroup" aria-label="对手强度">
+          <button type="button" data-diff="easy" role="radio" aria-checked="false"><b>学徒</b><small>APPRENTICE</small></button>
+          <button type="button" data-diff="normal" role="radio" aria-checked="true"><b>术士</b><small>WARLOCK</small></button>
+          <button type="button" data-diff="hard" role="radio" aria-checked="false"><b>宗师</b><small>ARCHMAGE</small></button>
+        </div>
+        <p class="diff-blurb" id="diffBlurb">会计算护盾与穿透的术士，认真对待每一回合。</p>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg class="origins-art" viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+        <defs>
+          <radialGradient id="artAura" cx="50%" cy="48%" r="58%">
+            <stop offset="0" stop-color="#6950a9" stop-opacity=".44"/>
+            <stop offset=".48" stop-color="#39305f" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#0a0f1c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="artTipGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/>
+            <stop offset=".28" stop-color="#f0c675" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#b690ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="artWood" x1="60" y1="475" x2="560" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#21160f"/>
+            <stop offset=".28" stop-color="#4c2f1d"/>
+            <stop offset=".55" stop-color="#a37640"/>
+            <stop offset=".8" stop-color="#e3bd79"/>
+            <stop offset="1" stop-color="#fff0c5"/>
+          </linearGradient>
+          <linearGradient id="artCrystal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fffdf2"/>
+            <stop offset=".4" stop-color="#ffe5a4"/>
+            <stop offset=".72" stop-color="#e5b56a"/>
+            <stop offset="1" stop-color="#b88dff"/>
+          </linearGradient>
+          <linearGradient id="artCardViolet" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38284f"/>
+            <stop offset=".45" stop-color="#1d1b31"/>
+            <stop offset="1" stop-color="#0d111f"/>
+          </linearGradient>
+          <linearGradient id="artCardGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3a2a13"/>
+            <stop offset=".46" stop-color="#1c1d28"/>
+            <stop offset="1" stop-color="#0b121f"/>
+          </linearGradient>
+          <linearGradient id="artCardCyan" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#173c4c"/>
+            <stop offset=".46" stop-color="#142333"/>
+            <stop offset="1" stop-color="#0a111d"/>
+          </linearGradient>
+          <filter id="artCardShadow" x="-40%" y="-35%" width="180%" height="185%">
+            <feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#02040a" flood-opacity=".62"/>
+          </filter>
+          <filter id="artGlow" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="6.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="artWandShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5"/>
+          </filter>
+        </defs>
+
+        <!-- 星环与光晕 -->
+        <ellipse cx="326" cy="258" rx="308" ry="238" fill="url(#artAura)"/>
+        <g fill="none" stroke-linecap="round">
+          <circle cx="326" cy="258" r="205" stroke="#e8bd76" stroke-opacity=".16" stroke-width="1.2"/>
+          <circle cx="326" cy="258" r="186" stroke="#b690ff" stroke-opacity=".2" stroke-width="1" stroke-dasharray="1.5 9"/>
+          <circle cx="326" cy="258" r="162" stroke="#e8bd76" stroke-opacity=".09" stroke-width="1"/>
+          <path d="M112 258H540M326 60V458" stroke="#e8bd76" stroke-opacity=".08"/>
+          <path d="M187 130L465 386M465 130L187 386" stroke="#b690ff" stroke-opacity=".07"/>
+          <rect x="225" y="157" width="202" height="202" transform="rotate(20 326 258)" stroke="#e8bd76" stroke-opacity=".11"/>
+          <ellipse cx="326" cy="270" rx="270" ry="154" transform="rotate(-21 326 270)" stroke="#e8bd76" stroke-opacity=".12" stroke-dasharray="3 10"/>
+        </g>
+        <g fill="#ffe6ae">
+          <circle cx="112" cy="178" r="1.8" opacity=".75"/>
+          <circle cx="144" cy="94" r="1.2" opacity=".55"/>
+          <circle cx="508" cy="120" r="1.6" opacity=".75"/>
+          <circle cx="538" cy="208" r="1.1" opacity=".6"/>
+          <circle cx="106" cy="330" r="1.3" opacity=".55"/>
+          <circle cx="194" cy="440" r="1.5" opacity=".65"/>
+          <circle cx="540" cy="372" r="1.5" opacity=".65"/>
+          <circle cx="462" cy="462" r="1.2" opacity=".5"/>
+          <circle cx="380" cy="42" r="1.1" opacity=".6"/>
+          <circle cx="214" cy="52" r="1.3" opacity=".55"/>
+        </g>
+        <g stroke="#ffe6ae" stroke-width="1.2" stroke-linecap="round" opacity=".65">
+          <path d="M142 206v8M138 210h8"/>
+          <path d="M512 308v7M508.5 311.5h7"/>
+          <path d="M480 46v6M477 49h6"/>
+          <path d="M96 256v5M93.5 258.5h5"/>
+        </g>
+
+        <!-- 交叠的三张卡牌：分裂（左后）、普通子弹（右后）、护盾（前） -->
+        <g class="art-cards">
+          <g class="art-card" transform="translate(244 246) rotate(-16)" filter="url(#artCardShadow)">
+            <rect x="-94" y="-136" width="188" height="272" rx="17" fill="url(#artCardViolet)" stroke="#b690ff" stroke-opacity=".68" stroke-width="1.6"/>
+            <rect x="-84" y="-126" width="168" height="252" rx="11" fill="none" stroke="#e8d9ff" stroke-opacity=".16"/>
+            <circle cx="58" cy="-108" r="12" fill="#0a0f1c" stroke="#b690ff" stroke-opacity=".5"/>
+            <text x="58" y="-104" text-anchor="middle" class="art-cost">1</text>
+            <text x="0" y="-65" text-anchor="middle" class="art-glyph" style="fill:#c9afff">⑂</text>
+            <text x="0" y="-24" text-anchor="middle" class="art-name">分裂</text>
+            <text x="0" y="-4" text-anchor="middle" class="art-en">FORK</text>
+            <line x1="-60" y1="20" x2="60" y2="20" stroke="#b690ff" stroke-opacity=".38"/>
+            <text x="0" y="43" text-anchor="middle" class="art-desc">两格并行支线</text>
+          </g>
+          <g class="art-card" transform="translate(411 233) rotate(13)" filter="url(#artCardShadow)">
+            <rect x="-94" y="-136" width="188" height="272" rx="17" fill="url(#artCardGold)" stroke="#f3b955" stroke-opacity=".7" stroke-width="1.6"/>
+            <rect x="-84" y="-126" width="168" height="252" rx="11" fill="none" stroke="#ffe9b6" stroke-opacity=".16"/>
+            <circle cx="58" cy="-108" r="12" fill="#0a0f1c" stroke="#f3b955" stroke-opacity=".5"/>
+            <text x="58" y="-104" text-anchor="middle" class="art-cost">1</text>
+            <text x="0" y="-65" text-anchor="middle" class="art-glyph" style="fill:#f6c76b">✦</text>
+            <text x="0" y="-24" text-anchor="middle" class="art-name">普通子弹</text>
+            <text x="0" y="-4" text-anchor="middle" class="art-en">PULSE</text>
+            <line x1="-60" y1="20" x2="60" y2="20" stroke="#f3b955" stroke-opacity=".38"/>
+            <text x="0" y="43" text-anchor="middle" class="art-desc">5 点伤害</text>
+          </g>
+          <g class="art-card" transform="translate(322 365) rotate(-2)" filter="url(#artCardShadow)">
+            <rect x="-87" y="-125" width="174" height="250" rx="17" fill="url(#artCardCyan)" stroke="#5bd3f2" stroke-opacity=".7" stroke-width="1.6"/>
+            <rect x="-77" y="-115" width="154" height="230" rx="11" fill="none" stroke="#c9f4ff" stroke-opacity=".16"/>
+            <circle cx="54" cy="-99" r="12" fill="#0a0f1c" stroke="#5bd3f2" stroke-opacity=".5"/>
+            <text x="54" y="-95" text-anchor="middle" class="art-cost">1</text>
+            <text x="0" y="-62" text-anchor="middle" class="art-glyph" style="fill:#7eddf5">⬡</text>
+            <text x="0" y="-24" text-anchor="middle" class="art-name">护盾</text>
+            <text x="0" y="-4" text-anchor="middle" class="art-en">AEGIS</text>
+            <line x1="-55" y1="20" x2="55" y2="20" stroke="#5bd3f2" stroke-opacity=".38"/>
+            <text x="0" y="43" text-anchor="middle" class="art-desc">7 点护盾</text>
+          </g>
+        </g>
+
+        <!-- 交叠在卡牌之上的魔杖 -->
+        <g class="art-wand">
+          <g transform="translate(8 12)" opacity=".38" filter="url(#artWandShadow)">
+            <path d="M68 470 C142 438 211 390 289 316 C371 239 469 148 554 77" fill="none" stroke="#01030a" stroke-width="18" stroke-linecap="round"/>
+          </g>
+          <path d="M68 470 C142 438 211 390 289 316 C371 239 469 148 554 77" fill="none" stroke="#b690ff" stroke-opacity=".16" stroke-width="28" stroke-linecap="round"/>
+          <path d="M68 470 C142 438 211 390 289 316 C371 239 469 148 554 77" fill="none" stroke="#090d17" stroke-width="15" stroke-linecap="round"/>
+          <path d="M68 470 C142 438 211 390 289 316 C371 239 469 148 554 77" fill="none" stroke="url(#artWood)" stroke-width="10.5" stroke-linecap="round"/>
+          <path d="M70 467 C142 436 210 388 287 314 C370 237 468 146 553 75" fill="none" stroke="#fff1c8" stroke-opacity=".48" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- 握柄包边 -->
+          <path d="M68 470 C88 459 108 447 132 434" fill="none" stroke="#171b2d" stroke-width="19" stroke-linecap="round"/>
+          <path d="M68 470 C88 459 108 447 132 434" fill="none" stroke="#e8bd76" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 10"/>
+          <g transform="translate(154 418) rotate(-23)">
+            <rect x="-5" y="-15" width="10" height="30" rx="5" fill="#e8bd76"/>
+            <rect x="-1.8" y="-11" width="3.6" height="22" rx="1.8" fill="#2a2339" opacity=".8"/>
+          </g>
+          <circle cx="556" cy="81" r="62" fill="url(#artTipGlow)" opacity=".8"/>
+          <circle cx="556" cy="81" r="47" fill="none" stroke="#ffe8b3" stroke-opacity=".47" stroke-width="1"/>
+          <circle cx="556" cy="81" r="39" fill="none" stroke="#b690ff" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 7"/>
+          <path d="M556 39L563 72L593 81L563 90L556 124L549 90L519 81L549 72Z" fill="url(#artCrystal)" stroke="#fff5d8" stroke-width="1.2" filter="url(#artGlow)"/>
+          <path d="M556 58L560 77L577 81L560 85L556 105L552 85L535 81L552 77Z" fill="#fffdf2" opacity=".85"/>
+          <g fill="#fff3cb">
+            <circle cx="598" cy="46" r="1.8" opacity=".9"/>
+            <circle cx="509" cy="48" r="1.3" opacity=".7"/>
+            <circle cx="601" cy="131" r="1.4" opacity=".6"/>
+            <circle cx="484" cy="104" r="1.1" opacity=".65"/>
+          </g>
+        </g>
+      </svg>
+      <div class="hero-art-caption">
+        <span class="caption-mark">✦</span>
+        <span>一柄魔杖，十张根源卡，交叠出无限可能</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="title-footer">
+    <div class="feature-row">
+      <div class="feature"><span class="feature-no">01</span><div><b>编程式施法</b><small>把卡牌按顺序写进魔杖，像写一段咒文</small></div></div>
+      <div class="feature"><span class="feature-no">02</span><div><b>并行时间轴</b><small>「分裂」另开支线，同一时刻同时结算</small></div></div>
+      <div class="feature"><span class="feature-no">03</span><div><b>即时法术 · 图鉴 · 卡组</b><small>不经魔杖的五张即时法术（含喘息），可自由构筑 25 张牌库</small></div></div>
+    </div>
+  </footer>
+</section>
+
+<!-- ================================================================== -->
+<!-- 对局页                                                               -->
+<!-- ================================================================== -->
+<section id="duelScreen" class="screen duel-screen hidden" aria-label="对局">
+  <header class="topbar">
+    <button type="button" class="brand" id="brandHome" title="返回标题">
+      <span class="brand-rune">✦</span>
+      <span class="brand-name">CARDNOITA</span>
+      <span class="brand-sub">指令魔杖·起源</span>
+<span class="version-tag tiny">基础版</span>
+    </button>
+
+    <nav class="phase-track" aria-label="对战阶段">
+      <div class="phase-node" data-phase="develop">
+        <span class="phase-dot"></span><div><b>发育期</b><small>1–3 回合</small></div>
+      </div>
+      <span class="phase-link"></span>
+      <div class="phase-node" data-phase="mature">
+        <span class="phase-dot"></span><div><b>成熟期</b><small>4–10 回合</small></div>
+      </div>
+      <span class="phase-link"></span>
+      <div class="phase-node" data-phase="deathmatch">
+        <span class="phase-dot"></span><div><b>死斗期</b><small>11 回合起</small></div>
+      </div>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="icon-btn js-sound" aria-pressed="true" title="音效：开">♪</button>
+      <button type="button" class="btn ghost small" id="rulesBtn">规则书</button>
+      <button type="button" class="btn ghost small" id="restartBtn">重开</button>
+    </div>
+  </header>
+
+  <div class="duel-area">
+    <!-- 对手 -->
+    <section class="combatant foe" id="foeZone" aria-label="对手">
+      <div class="portrait portrait-foe">
+        <span class="portrait-ring"></span>
+        <span class="portrait-glyph">☾</span>
+      </div>
+      <div class="combatant-main">
+        <div class="combatant-head">
+          <div class="combatant-name"><span id="foeName">镜影术士</span><small id="foeDiffTag">术士</small></div>
+          <div class="energy-badge" title="每回合开始回满至当前阶段上限"><span class="energy-glyph">⚡</span><span class="energy-label">能量</span><b id="foeEnergy">10</b><small>/ <span id="foeEnergyCap">10</span></small></div>
+        </div>
+        <div class="vitals">
+          <div class="hp-bar"><div class="hp-fill" id="foeHpFill"></div></div>
+          <div class="hp-text" id="foeHpText"><b id="foeHp">40</b><span>/ <span id="foeMaxHp">40</span></span></div>
+        </div>
+        <div class="combatant-meta">
+          <span class="shield-badge" id="foeShieldBadge"><span class="shield-glyph">⬡</span>护盾 <b id="foeShield">0</b></span>
+          <span class="pile-chip">手牌 <b id="foeHandCount">2</b></span>
+          <span class="pile-chip">牌库 <b id="foeDeckCount">18</b></span>
+          <span class="pile-chip">回收 <b id="foeDiscardCount">0</b></span>
+          <span class="pile-chip" title="连续 3 回合未打出的治疗牌在此烧毁，移出本局">烧毁 <b id="foeBurnedCount">0</b></span>
+          <span class="status-chip" id="foeStatus">正在编译…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 舞台：编程台 / 执行时间轴 -->
+    <section class="stage" id="stage" aria-label="魔杖编程台">
+      <div class="stage-head">
+        <div class="turn-label"><span class="turn-kicker">TURN</span><b id="turnNumber">01</b></div>
+        <div class="phase-chip" id="phaseChip">发育期</div>
+        <div class="phase-stats" id="phaseStats"></div>
+        <div class="stage-hint" id="stageHint"></div>
+      </div>
+
+      <div id="programView" class="program-view">
+        <div class="program-editor">
+          <div class="prog-block">
+<div class="prog-title"><span class="prog-title-main">主指令</span><span class="prog-meter" id="capMeter">0 / 2 槽</span><span class="prog-sub">MAIN&nbsp;LINE · 从左到右读取</span></div>
+            <div class="main-slots" id="mainSlots"></div>
+          </div>
+          <div class="branch-area" id="branchArea"></div>
+        </div>
+        <aside class="preview-pane">
+          <div class="preview-head"><span>编译预演</span><em>PREVIEW</em></div>
+          <div class="preview-body" id="previewBody"></div>
+          <div class="preview-foot" id="previewSummary"></div>
+        </aside>
+      </div>
+
+      <div id="execView" class="exec-view hidden"></div>
+    </section>
+
+    <!-- 你 -->
+    <section class="combatant you" id="youZone" aria-label="你">
+      <div class="portrait portrait-you">
+        <span class="portrait-ring"></span>
+        <span class="portrait-glyph">✦</span>
+      </div>
+      <div class="combatant-main">
+        <div class="combatant-head">
+          <div class="combatant-name"><span>你</span><small>执杖者</small></div>
+          <div class="energy-badge" id="youEnergyBadge" title="本回合可用能量"><span class="energy-glyph">⚡</span><span class="energy-label">能量</span><b id="youEnergy">10</b><small>/ <span id="youEnergyCap">10</span></small></div>
+        </div>
+        <div class="vitals">
+          <div class="hp-bar"><div class="hp-fill" id="youHpFill"></div></div>
+          <div class="hp-text" id="youHpText"><b id="youHp">40</b><span>/ <span id="youMaxHp">40</span></span></div>
+        </div>
+        <div class="combatant-meta">
+          <span class="shield-badge" id="youShieldBadge"><span class="shield-glyph">⬡</span>护盾 <b id="youShield">0</b></span>
+          <span class="pile-chip">手牌 <b id="youHandCount">2</b></span>
+          <span class="pile-chip">牌库 <b id="youDeckCount">18</b></span>
+          <span class="pile-chip">回收 <b id="youDiscardCount">0</b></span>
+          <span class="pile-chip" title="连续 3 回合未打出的治疗牌在此烧毁，移出本局">烧毁 <b id="youBurnedCount">0</b></span>
+          <span class="status-chip" id="youStatus">编写指令中</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 手牌与操作 -->
+  <footer class="dock" id="dock">
+    <div class="hand-head">
+      <span class="hand-title">你的手牌</span>
+      <span class="hand-hint" id="handHint">点击手牌写入魔杖 · 数字键 1–8 亦可</span>
+<span class="hand-count" id="handCount">0 / 4</span>
+    </div>
+    <div class="hand-scroll"><div class="hand" id="hand"></div></div>
+    <div class="actions">
+      <div class="action-left">
+        <button type="button" class="btn ghost small" id="undoBtn">↶ 撤销 <kbd>Z</kbd></button>
+        <button type="button" class="btn ghost small" id="clearBtn">清空</button>
+      </div>
+      <div class="action-center" id="actionHint"></div>
+      <div class="action-right">
+        <button type="button" class="btn primary" id="confirmBtn"><span>确认编程 · 读取</span><kbd>Enter</kbd></button>
+        <button type="button" class="btn primary hidden" id="continueBtn"><span>进入下一回合</span><kbd>Enter</kbd></button>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- 即时法术拖拽释放区：拖起即时牌时覆盖整个牌桌，松手即释放 -->
+<div id="instantDropZone" class="instant-dropzone" aria-hidden="true">
+  <div class="instant-drop-inner">
+    <span class="instant-drop-glyph">↯</span>
+    <b>松手释放即时法术</b>
+    <small>不占魔杖槽位 · 不进入时间轴 · 不需要确认编程</small>
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- 规则书                                                               -->
+<!-- ================================================================== -->
+<div id="rulebookModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulebookTitle">
+  <div class="modal-card rulebook-card">
+    <header class="rulebook-head">
+      <div>
+    <div class="kicker">RULEBOOK · 指令魔杖·起源 · 基础版</div>
+        <h2 id="rulebookTitle">魔杖规则书</h2>
+      </div>
+      <button type="button" class="modal-close" id="rulebookCloseBtn" aria-label="关闭规则书">✕</button>
+    </header>
+    <div class="rulebook-layout">
+      <nav class="rulebook-nav" aria-label="规则章节目录">
+        <button type="button" class="rule-nav-btn" data-rule="rule-overview">00 · 速览</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-loop">01 · 回合流程</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-phases">02 · 对战阶段</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-program">03 · 魔杖与编程</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-quick">04 · 即时法术</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-compile">05 · 编译与时间轴</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-resolve">06 · 同一时刻结算</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-cards">07 · 卡牌一览</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-deck">08 · 牌库、回收与卡组</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-win">09 · 胜负与死斗</button>
+        <button type="button" class="rule-nav-btn" data-rule="rule-notes">10 · 本版数值裁定</button>
+      </nav>
+      <div class="rulebook-body" id="rulebookBody">
+        <section class="rule-sec" id="rule-overview">
+          <h3><span>00</span>速览</h3>
+          <p class="rule-lead">《Cardnoita · 指令魔杖·起源》（基础版）是一款<strong>编程风味的回合制卡牌对决</strong>：每回合双方各自把手中的卡牌写进一条<strong>可编辑的指令序列</strong>——可以拖到任意位置、随时点击卸下重排；魔杖从左到右读取，<strong>等待</strong>同样占槽：它使时间前进 1，但该时点不结算。所有指令落在同一条时间轴上并行结算。</p>
+          <div class="rule-facts">
+            <div><b>40</b><span>初始生命上限</span></div>
+            <div><b>4 → 6 → 8</b><span>三阶段手牌上限</span></div>
+            <div><b>3 → 5 → 8</b><span>三阶段能量上限（死斗 +2）</span></div>
+            <div><b>2 → 4 → 6</b><span>三阶段编程上限</span></div>
+            <div><b>10</b><span>根源卡（含 5 张即时法术）</span></div>
+          </div>
+          <p>每回合的能量会<strong>回满</strong>至当前阶段的上限（发育 3 / 成熟 5 / 死斗 8）；没花完的能量不会保留。全部 10 张卡牌都是<strong>根源卡</strong>，法力消耗固定为 1（喘息卡面明示 0 消耗，按特例处理）。你可以从<strong>图鉴</strong>查看全部 10 种卡牌，并在<strong>卡组</strong>中从图鉴选牌、组建自己的 25 张牌库。目标只有一个：让对手的生命降到 0，或让对手无牌可编。</p>
+        </section>
+
+        <section class="rule-sec" id="rule-loop">
+          <h3><span>01</span>回合流程</h3>
+          <ol class="rule-steps">
+            <li><b>阶段判定、治疗成长与回能</b>：按当前回合数确定阶段。手牌中上一回合留下的「治疗」先各自治疗量 +1、连续持有回合计 +1；若它已连续 3 回合未打出，则在此刻<strong>烧毁</strong>（移出本局，不进回收区）。随后双方能量回满至<strong>当前能量上限 = 该阶段魔杖基础长度 + 1（死斗期 + 2，不计冥想）= 3 / 5 / 8</strong>。本回合抽到的牌不参与这次成长（抽到回合不变）。</li>
+            <li><b>手牌上限（v1.1.2）</b>：<strong>基础手牌上限 = 该阶段魔杖长度上限 + 2（不计算冥想的影响）</strong>，即发育期 2+2=<b>4</b>、成熟期 4+2=<b>6</b>、死斗期 6+2=<b>8</b>。冥想不会让当前手牌上限随法杖缩短而下降；冥想的下回合加成 +2/+3/+4 则在这个基础值上另行叠加。</li>
+            <li><b>抽牌</b>：通常双方各按当前阶段的张数抽牌（2 / 3 / 6），手牌超过当前上限时新抽到的牌进入回收区。若上一回合使用过「冥想」，则本回合的<strong>手牌上限提高 +2 / +3 / +4</strong>（按本回合所处阶段），并<strong>直接抽牌至该手牌上限</strong>（不再另做常规抽牌）；这个加成只在本回合生效。抽到「治疗」时，它从 4 点治疗量、持有 0 回合开始。</li>
+<li><b>同时编程</b>：双方各自把卡牌插入魔杖序列的任意位置（拖放；也可点击快速装填），对手看不到你的内容。总能耗不得超过能量，主指令占用不得超过编程上限。点击已装填的牌可把它卸下；<strong>分裂支线内的牌能耗 −1（最低 0；当前支线牌均为 0 费）</strong>。<strong>编程阶段还可以直接从手牌释放即时法术</strong>——拖出手牌区并松手（或点击、或按数字键），它不占魔杖槽位，也不进入时间轴。<strong>喘息</strong>会抽 1 张牌、立刻 +2 能量，并令本回合编译长度 −1；喘息与冥想造成的本回合法杖缩短均不影响手牌上限/能量上限。也可以<strong>不装填任何卡牌，直接确认编程——空过</strong>。</li>
+            <li><b>同时读取</b>：双方程序汇总到同一时间轴，从 t0 的瞬发时刻起、按时刻逐框结算；同一时刻的效果按规则同时生效。结算框保留全部时刻，可以横向滚动回看。</li>
+            <li><b>回收</b>：本回合写出的所有牌（包括「分裂」、支线里的牌、以及已提前结算的支线里已装填的牌）进入回收区；释放过的即时法术在效果结算完毕后也进入回收区。没有写出的手牌保留。</li>
+            <li><b>下一回合</b>：若未分胜负，回合数 +1，回到第 1 步。进入死斗期后，每个死斗回合结束时还要结算侵蚀伤害。</li>
+          </ol>
+        </section>
+
+        <section class="rule-sec" id="rule-phases">
+          <h3><span>02</span>对战阶段</h3>
+          <div class="rule-table-wrap">
+            <table class="rule-table">
+              <thead><tr><th>阶段</th><th>回合</th><th>每回合抽牌</th><th>能量上限</th><th>编程上限</th><th>基础手牌上限</th><th>特殊规则</th></tr></thead>
+              <tbody>
+                <tr><td><b class="ph-tag develop">发育期</b></td><td>1–3</td><td>2</td><td><b>3</b></td><td>2</td><td><b>4</b></td><td class="muted">—</td></tr>
+                <tr><td><b class="ph-tag mature">成熟期</b></td><td>4–10</td><td>3</td><td><b>5</b></td><td>4</td><td><b>6</b></td><td class="muted">魔杖扩容</td></tr>
+                <tr><td><b class="ph-tag deathmatch">死斗期</b></td><td>11 起</td><td>6</td><td><b>8</b></td><td>6</td><td><b>8</b></td><td>回合结束时双方受到「回合数 − 10」点死斗侵蚀，<b>无视护盾</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rule-note"><b>能量上限（v1.1.4）</b>：能量上限 = 该阶段魔杖基础长度 + 1（<strong>死斗期改为 +2</strong>，均<strong>不计冥想</strong>）= 发育 <b>3</b> / 成熟 <b>5</b> / 死斗 <b>8</b>。冥想和喘息造成的“本回合法杖缩短”都是临时编程上限修正，<strong>不会改写本回合的能量上限</strong>；喘息的“本回合能量 +2”是额外获得，可让当前能量暂时超过上限。</p>
+          <p class="rule-note"><b>死斗侵蚀</b>：第 11 回合 1 点、第 12 回合 2 点、第 13 回合 3 点……逐回合 +1，直接扣减生命。若这一回合的指令已经分出胜负，就不再结算侵蚀。</p>
+          <p class="rule-note"><b>手牌上限（v1.1.2）</b>：基础手牌上限 = 该阶段魔杖长度上限 + 2，<strong>不算冥想的影响</strong>（即冥想造成的本回合法杖缩短不会让手牌上限下降）。<b>冥想的加成</b>作用在基础值上：<b>下回合的手牌上限加成</b>按<strong>下回合生效时</strong>所处阶段取 +2 / +3 / +4；<b>本回合法杖缩减</b>按<strong>施放时</strong>所处阶段取 −1 / −2 / −3。</p>
+          <div class="rule-table-wrap">
+            <table class="rule-table">
+              <thead><tr><th>阶段</th><th>冥想生效时的手牌上限（基础 + 加成）</th><th>该阶段施放冥想时的本回合法杖长度</th></tr></thead>
+              <tbody>
+                <tr><td><b class="ph-tag develop">发育期</b></td><td>4 + <b>2</b> = 6</td><td>2 − <b>1</b> = 1</td></tr>
+                <tr><td><b class="ph-tag mature">成熟期</b></td><td>6 + <b>3</b> = 9</td><td>4 − <b>2</b> = 2</td></tr>
+                <tr><td><b class="ph-tag deathmatch">死斗期</b></td><td>8 + <b>4</b> = 12</td><td>6 − <b>3</b> = 3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rule-sec" id="rule-program">
+          <h3><span>03</span>魔杖与编程</h3>
+          <ul class="rule-list">
+            <li><b>等待（v1.1.1，旧「空指令」全部改为等待）</b>：<strong>等待占 1 个编程槽、不耗能；它使主时间前进 1，并在那个时点留下「等待」事件，本时点不进行任何结算。</strong>它只是让自己的这个时点空过，<strong>不会跳过对手同刻的指令</strong>，也不会跳过整条时间轴。把已装填的主牌点击卸下后，原位置会变成一条等待（仍占槽）；点击等待本身可以把它移除、释放这个槽位。</li>
+            <li><b>点击未编程处</b>：序列末尾尚未编程的空槽也可以点击——点击后填入一条<strong>等待</strong>。它占 1 个槽位、速度为 1、不结算、不耗能，可以让后面的手牌整体晚 1 个时刻结算，也可以再被卡牌替换或点击移除。</li>
+            <li><b>拖动与卸下</b>：拖动任意手牌或已装填的牌，可以把它放到任意主指令位置、支线空格或序列末尾；放到已有主牌上时，手牌会插在它前面（需要空余槽位），已装填的牌会与它交换。点击一张已装填的牌即可把它卸回手牌：主指令牌留下一条<strong>等待</strong>，支线牌清空该支线格，点击「分裂」则将其连同整条支线一并卸下。</li>
+            <li><b>主指令与槽位</b>：除「分裂」与五张即时法术外，每张牌都可以作为一条主指令，占 1 个编程槽。主指令与等待占用的槽位合计不得超过当前回合的<strong>有效编程上限</strong>。基础编程上限为 <strong>2 / 4 / 6</strong>；本回合使用「冥想」后再 −1 / −2 / −3，使用「喘息」再 −1（见下，最低 0）。<strong>「分裂」与支线牌不占槽位；即时法术则不装入魔杖，见下一节。</strong></li>
+            <li><b>手牌上限（v1.1.2）</b>：<strong>基础手牌上限 = 该阶段魔杖长度上限 + 2</strong>，且<strong>不计算冥想的影响</strong>（既不随本回合冥想缩短法杖而减少，也不把冥想的下回合加成混入这个基础值）。因此通常为 <strong>4 / 6 / 8</strong>；冥想生效的下一回合在基础值上再加 +2 / +3 / +4。超过当前手牌上限的抽牌不进入手牌、直接进回收区。冥想加成过期后若手里仍高于当前基础上限，本版不强制弃牌，但手牌未降到上限以下前，新抽的牌都不进手牌。</li>
+            <li><b>冥想会缩短本回合法杖（v1.1.1）</b>：在本回合释放「冥想」后，本回合的有效法杖长度立即按当前阶段 −1 / −2 / −3（发育 2→1、成熟 4→2、死斗 6→3）；后方对应数量的槽位不再可用。多次冥想可叠加惩罚（最低 0 格）；AI 每回合只用至多一张。若你已经在魔杖里放了牌、而冥想后缩短的法杖放不下这些已占槽位，则必须先卸下超出的牌才能释放该冥想。下回合开始时法杖长度恢复为阶段上限，冥想加成改在下回合手牌上限上生效。</li>
+            <li><b>喘息抽牌、加速并禁用最后 1 个时点（v1.1.4）</b>：释放「喘息」后，<b>抽 1 张牌</b>，本回合有效法杖长度 <b>−1</b>（最后 1 个时点无法编译），与冥想的惩罚相加（最低 0 格）。若当前已装填的槽位超出缩短后的长度，须先卸下超出的牌才能释放喘息。喘息不会降低手牌上限或能量上限；多次喘息惩罚可叠加，AI 每回合至多用一张。</li>
+            <li><b>能量与根源卡（v1.1.3 规则，v1.1.4 补充支线折扣）</b>：全部 10 张卡牌都是<strong>根源卡</strong>，法力消耗固定为 <b>1</b>。卡面明示 <strong>0 消耗</strong> 的「喘息」作为特例保留 0 费。每张主指令牌按牌面付费；<strong>分裂支线内的牌能耗 −1（最低 0）</strong>，因此当前所有可放入支线的根源卡（普通子弹、穿甲弹、护盾、治疗）在支线内均为 <b>0 费</b>；分裂本身仍为 1 费。总能耗不得超过本回合当前能量。卸下一张牌会退还它的能耗。能量上限为 <b>3 / 5 / 8</b>（见第 02 节），每回合开始回满。</li>
+            <li><b>治疗的成长与烧毁</b>（v1.0.2）：刚抽到「治疗」时，治疗量 <b>4</b>、已持有 <b>0</b> 回合，抽到当回合不再成长。之后每个新回合开始时（若它仍在手牌里、未被打出），治疗量 <b>+1</b>、已持有回合 <b>+1</b>。连续 <b>3</b> 回合未打出就会烧毁：抽到回合算第 1 个未打出回合，所以通常可以在治疗量为 <b>4（抽到回合）→ 5（下一回合）→ 6（再下一回合）</b> 时打出；到再下一次回合开始仍未打出，则它进入烧毁区、<b>移出本局</b>（不进回收区、不会被洗回牌库）。装填到魔杖后按当时锁定的治疗量结算，不再成长；未确认编程前卸下仍留手。</li>
+            <li><b>分裂是瞬发法术</b>（施法速度 0）：它<b>不占</b>主指令编程槽，也<b>不推进</b>主时间轴；它在所在位置立刻生效，开启一条 2 格并行支线。分裂自身会作为一个「瞬发」事件显示在时间轴上它所在的时刻（可能是 t0，也可能与上一张主指令同一时刻）。</li>
+            <li><b>支线 2 格</b>：每条支线有两格，可装填任意非分裂牌，也可留空；读取时跳过空位、不耗时。支线里不能再放「分裂」。支线不占主指令编程槽。</li>
+            <li><b>提前结算支线</b>：每条有空的支线旁有「提前结算」按钮；点击后，该支线剩余的空位会被跳过、不再接收新的装填（按钮变为「恢复支线」，可随时恢复）。已经装填的牌仍然会按时刻结算并消耗能量。</li>
+            <li><b>点击快速装填</b>：点击手牌时，如果存在「等待装填」的支线，会先把牌填入最早开放支线的第一个空格；否则在还有未编程槽位时，把普通牌追加到主指令序列末尾。若槽位已被主指令与等待占满，点击追加会提示槽位已满——可以点击等待移除、或把卡牌拖到等待上替换。点击「分裂」会把分裂追加到序列末尾并开启一条新的等待装填支线（用「提前结算」可以让后续点击回到主序列）。也可以完全不用点击——直接拖动到任意位置。</li>
+<li><b>空过</b>：确认编程时可以<strong>不装填任何卡牌</strong>（即使手中有牌、也有槽位与能量）——直接「确认编程」即视为空过。空过不消耗手牌、不消耗能量；该回合你没有可结算的指令，但对手的指令照常结算（在死斗期，双方空过后仍会在回合结束时结算侵蚀）。</li>
+<li><b>无牌可编仍判负</b>：若抽牌后没有任何可用的牌（手牌为空，或能量既不足以装填任意一张魔杖牌、也不足以释放任意一张即时法术），仍立即判负——「空过」是主动选择不使用任何牌，不是免除这条判定。</li>
+          </ul>
+          <div class="rule-example">
+            <div class="rule-example-title"><span>设计稿 6.3 · 编译示例</span><small>示例编程上限 6（死斗期）</small></div>
+            <div class="rule-example-src"><b>插入顺序：</b>普通子弹 1 → <i>分裂</i> → 穿甲弹 → 护盾 → 普通子弹 2 → 普通子弹 3 → 普通子弹 4 → 普通子弹 5 → 治疗</div>
+            <div class="rule-example-grid">
+              <div class="rex you"><span class="rex-side">主指令 · 6 张</span><div><b>普通子弹 1</b><i>→ 普通子弹 2 → 普通子弹 3 → 普通子弹 4 → 普通子弹 5 → 治疗</i></div></div>
+              <div class="rex split"><span class="rex-side">⑂ 分裂 · 瞬发（速度 0）</span><div><b>分裂 → 支线：穿甲弹 → 护盾</b><i>不占主指令槽、不耗时，与主指令并行</i></div></div>
+            </div>
+            <table class="rule-table compile-result">
+              <thead><tr><th>时刻</th><th>同时结算的指令</th></tr></thead>
+              <tbody>
+                <tr><td>t1</td><td><span class="rc shot">普通子弹</span><span class="rc split">⑂ 分裂 · 瞬发</span></td></tr>
+                <tr><td>t2</td><td><span class="rc shot">普通子弹 2</span><span class="rc pierce">⑂ 穿甲弹</span></td></tr>
+                <tr><td>t3</td><td><span class="rc shot">普通子弹 3</span><span class="rc shield">⑂ 护盾</span></td></tr>
+                <tr><td>t4</td><td><span class="rc shot">普通子弹 4</span></td></tr>
+                <tr><td>t5</td><td><span class="rc shot">普通子弹 5</span></td></tr>
+                <tr><td>t6</td><td><span class="rc heal">治疗</span></td></tr>
+              </tbody>
+            </table>
+            <p class="rule-note">9 张牌里，真正占编程槽的只有主指令 6 张；瞬发的「分裂」+ 支线 2 张都不占上限。v1.1.1 的编程上限改为 2 / 4 / 6，所以这个含 6 条主指令的示例只在死斗期（6 槽）能完整装下；发育期（2 槽）与成熟期（4 槽）需分成多个回合或删减主指令。不计分裂事件时，设计稿 6.3 的 6 条结算效果完全不变。</p>
+          </div>
+        </section>
+
+        <section class="rule-sec" id="rule-quick">
+          <h3><span>04</span>即时法术（v1.1.3）</h3>
+          <p class="rule-lead"><strong>即时法术</strong>是本版的全新机制：它<strong>无需经过魔杖</strong>，在编程阶段直接从手牌打出。<strong>不要把它和「分裂」的「瞬发法术」混淆</strong>：分裂要写入魔杖、占一个位置并在时间轴上留下速度 0 的瞬发事件；即时法术根本不进入魔杖，也不进入时间轴。</p>
+          <ul class="rule-list">
+            <li><b>怎么释放</b>：在自己处于编程阶段时，把一张即时法术牌<strong>拖出手牌区</strong>并松手，即立刻释放；也可以直接点击该牌，或按对应的数字键 <kbd>1</kbd>–<kbd>8</kbd>（与「点击快速装填」相同的手牌序号）。释放后会立刻显示效果，并更新能量、手牌、牌库与回收区。</li>
+            <li><b>不占魔杖</b>：即时法术<strong>不能装入魔杖、分裂或支线</strong>，不占主指令 / 等待的编程槽，不消耗施法速度，也不会出现在时间轴与结算框里。它不会影响你继续编写本回合的魔杖程序；你仍然可以空过或确认编程。</li>
+            <li><b>能量与根源卡（v1.1.3 规则）</b>：全部 10 张卡牌都是<strong>根源卡</strong>，法力消耗固定为 1。经文、冥想、记忆、回流均为 <b>1</b> 点；<strong>喘息卡面明示 0 消耗，作为特例仍为 0</strong>（其余 9 张为 1；这是 Docs 中两处文字冲突时本版的裁定）。释放时立即从当前能量中扣除，喘息则抽 1 张牌并立即 +2 能量。本回合之后编写魔杖时只能使用<strong>剩余能量</strong>。打出的即时法术先完成效果、再进入回收区，因此它自己不会被「回流」选到，也不能用「记忆」从牌库找回同一张实例。即时法术不占手牌上限的额外位置——它本来就来自手牌。</li>
+            <li><b>自己决定顺序与数量</b>：只要还有能量与手牌，本回合可以连续释放多张即时法术，也可与魔杖混用；每次释放都即时生效，先过牌再决定魔杖怎么写是合法的。</li>
+            <li><b>不被判「无牌可编」</b>：抽牌后若没有可写入魔杖的牌，但手里有能量足够的即时法术，你仍然可以释放它，不会被立即判负。释放后如果确实没有魔杖牌可写，可以合法空过。</li>
+          </ul>
+          <div class="rule-table-wrap">
+            <table class="rule-table quick-table">
+              <thead><tr><th>即时法术</th><th>能耗</th><th>效果</th><th>本版细则</th></tr></thead>
+              <tbody>
+                <tr><td><b class="cname scripture">≡ 经文</b></td><td>1</td><td>抽 2 张牌。</td><td>立即从牌库顶抽 2 张。牌库空时照常把回收区洗回牌库（正在结算的「经文」尚未进入回收区）。按当前手牌上限结算，溢出的牌进回收区。</td></tr>
+                <tr><td><b class="cname meditate">◉ 冥想</b></td><td>1</td><td>下回合手牌上限 +2/+3/+4（在下回合的 4/6/8 基础上叠加），并抽牌至该上限。</td><td>本回合法杖长度同时按当前阶段 −1/−2/−3；后方对应槽位不可放置卡牌。加法与惩罚均可随多次冥想叠加（法杖最低 0 格）；下回合生效手牌上限后恢复常规法杖长度。</td></tr>
+                <tr><td><b class="cname memory">❐ 记忆</b></td><td>1</td><td>从牌库顶至多 3 张中选 1 张加入手牌，其余放入回收区。</td><td>牌库不足 3 张时，先按抽牌惯例把回收区洗回补足（「记忆」自己尚未进入回收区）；两者都空则空发。选到「治疗」时为全新的 4 点 / 持有 0 实例。</td></tr>
+                <tr><td><b class="cname recall">↩ 回流</b></td><td>1</td><td>从回收区最近的至多 3 张中选 1 张加入手牌，其余放回回收区。</td><td>候选是回收区最近进入的 3 张（没有则显示现有的）；未选中的牌按原顺序放回。回收区空则空发。取回「治疗」时同样是全新的 4 点 / 持有 0 实例。</td></tr>
+                <tr><td><b class="cname respite">≈ 喘息</b></td><td><b>0</b></td><td>抽 1 张牌；本回合能量额外 +2；本回合编译长度 −1。</td><td>先抽 1 张牌（受当前手牌上限约束），再 +2 当前能量（可暂时超过能量上限）。本回合有效法杖长度 −1（最后 1 个时点不可编译）；若已占槽超过缩短后长度须先卸下。与冥想惩罚叠加、可多次叠加（最低 0）；<b>不改变手牌上限与能量上限</b>。下回合恢复。AI 每回合至多用 1 张。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rule-note"><b>选择界面</b>：释放「记忆」或「回流」后，会弹出候选牌界面，必须选择其中一张（可按数字键 1–3）。选择完成前不能确认编程或释放其他牌；选择后才会继续更新手牌与回收区。对手 AI 也会使用这些即时法术。</p>
+        </section>
+
+        <section class="rule-sec" id="rule-compile">
+          <h3><span>05</span>编译与时间轴</h3>
+          <ul class="rule-list">
+            <li><b>施法速度＝施法时间</b>：普通子弹、穿甲弹、护盾、治疗与<strong>等待</strong>的速度为 <b>1</b>；分裂是瞬发法术，速度为 <b>0</b>。速度 0 表示瞬发：不耗时，事件落在当前主时间（可能是 t0，也可能与上一张主指令同刻）。</li>
+            <li><b>即时法术不在时间轴上</b>：五张即时法术（经文、冥想、记忆、回流、喘息）在编程阶段直接由手牌释放并立刻结算；它们不写进魔杖、不占槽、不耗时，因此既不会产生时间轴事件，也不会改变任何主指令或支线的时刻。冥想与喘息只缩短本回合可用法杖长度（可编程槽位），不会改变已写入程序的结算时刻。</li>
+            <li><b>主指令与等待的时刻</b>：从 t0 开始，每读一张主指令或等待，时间前进它的速度（本版均为 1）。主牌在读完的时刻结算；等待在它的时刻留下无效果事件、本时点不结算。因此主序列里的主牌与等待依次落在 t1、t2、t3……；等待会让后面的牌整体推迟 1 个时刻。</li>
+            <li><b>瞬发事件</b>：按序列读到「分裂」时，它在「到这里为止已经过去的主时间」立刻结算（速度 0，不推进时间）；若它出现在最前面，就在 t0 结算。</li>
+            <li><b>支线的时刻</b>：把分裂结算时的主时间记为 <code>base</code>；支线按从左到右的已填牌累加各自速度：第 1 张在 <code>base + 自身速度</code>，下一张在之前支线时间上继续累加。空位跳过、不耗时；支线不改变主时间轴。</li>
+            <li><b>等待与提前结算</b>：主序列中的等待占槽、不耗能、使主时间 +1，并在该时点产生「等待」事件但不结算；对手在同刻的指令仍会正常结算。支线中的空格只是空位，读取时直接跳过、不耗时、不占槽。「提前结算」只锁定支线剩余空位、不再接收新装填（可恢复）；已经装填的牌的结算时刻不变。</li>
+            <li><b>示例对照</b>：t1=普通子弹1 + 分裂（瞬发）；t2=普通子弹2 + ⑂穿甲弹；t3=普通子弹3 + ⑂护盾；t4=普通子弹4；t5=普通子弹5；t6=治疗。不计分裂这个不造成数值变化的瞬发事件时，与设计稿 6.3 的 6 条结算结果一一对应。</li>
+          </ul>
+          <p class="rule-note"><b>关于 9 张示例：</b>设计稿 6.3 的 9 张牌序列在编译器中完全成立，引擎单测已逐时刻核对。由于 v1.1.2 的通常手牌上限为 4 / 6 / 8（冥想生效的回合才更高），该示例主要用于演示「分裂 + 支线不占编程上限」的编译语义；正常对局需按实际手牌与槽位上限制约。</p>
+        </section>
+
+        <section class="rule-sec" id="rule-resolve">
+          <h3><span>06</span>同一时刻结算</h3>
+          <ul class="rule-list">
+            <li><b>先防御，后攻击</b>：在同一个时刻里，双方先结算「护盾」与「治疗」；然后才结算所有攻击。所以在同一时刻新加的护盾已经能挡住同刻的子弹。</li>
+            <li><b>穿甲判定</b>：攻击结算时，若目标此刻拥有护盾（护盾值 &gt; 0），「穿甲弹」的伤害 ×3：3 → 9；否则只有 3。同一时刻的多次攻击都看同一个「防御结算后、伤害扣除前」的状态。</li>
+            <li><b>v1.1.5 穿甲弹绝对优先攻击护盾</b>：同一时点、同一目标的多段攻击抵扣护盾时，<strong>所有穿甲弹先于所有普通攻击</strong>；穿甲弹之间、普通攻击之间仍分别按时间轴显示顺序依次抵扣（稳定排序）。先算各击的原始溢出，生命伤害最后汇总、同时扣减。<strong>v1.1.4 的破盾溢出 ÷3↑ 仍适用：</strong>若该时点开始时护盾 &gt; 0，全部攻击结算后护盾为 0（被击碎），每张触发了 ×3 的穿甲弹，其未被护盾吸收的溢出伤害改为 <b>÷3 并向上取整</b>后计入生命；普通伤害的溢出照常进入生命。若攻击时没有护盾（含开始时无盾），穿甲弹只造成 3 点，不触发此规则。</li>
+            <li><b>伤害同时扣减</b>：同一时刻双方所有命中伤害同时生效（生命伤害汇总后扣减）。每一点伤害先扣护盾，护盾不够再扣生命；护盾归零后剩余伤害进入生命，穿甲弹的破盾溢出按上一条另算。</li>
+            <li><b>护盾与治疗</b>：护盾每张 +7，可叠加、跨回合保留，直到被伤害耗尽；治疗恢复该牌当前的治疗量（抽到时 4，留在手里时每个新回合开始 +1，见「治疗的成长与烧毁」），但不超过 40 点生命上限。</li>
+            <li><b>射程与扩散</b>：双方相距 6 格。子弹的「攻击范围」≥ 6 即可直接命中；否则在飞完射程处按「扩散范围」判定：<code>6 − 攻击范围 ≤ 扩散范围</code> 仍可波及命中。本版两种攻击牌都足以命中 6 格外的对手。</li>
+            <li><b>同时死亡</b>：同一时刻双方生命都归零时，平局。</li>
+            <li><b>等待与同刻结算</b>：某一方在某时刻只有「等待」时，该方不产生任何效果；但对手同刻的护盾、治疗、攻击照常结算。双方同刻都等待时，该时点只留下等待记录、无状态变化。</li>
+            <li><b>如何读结算框</b>：执行时每个时刻是一个方框；框内「你」一行紧贴「对手」一行，列出双方在该时刻结算的全部指令（含等待、瞬发分裂与⑂支线牌），下方写「此刻之后」的生命 / 护盾变化。已经过的方框会保留结果；全部方框按时间顺序排列，随时可以向上滚动回看。</li>
+          </ul>
+        </section>
+
+        <section class="rule-sec" id="rule-cards">
+          <h3><span>07</span>卡牌一览（v1.1.5 · 根源卡）</h3>
+          <div class="rule-table-wrap">
+            <table class="rule-table cards-table">
+              <thead><tr><th>卡牌</th><th>类型</th><th>能耗</th><th>速度</th><th>威力</th><th>射程</th><th>扩散</th><th>效果</th></tr></thead>
+              <tbody>
+                <tr><td><b class="cname shot">✦ 普通子弹</b></td><td>攻击</td><td>1</td><td>1</td><td>5</td><td>8</td><td>1</td><td>造成 5 点伤害。</td></tr>
+                <tr><td><b class="cname pierce">➤ 穿甲弹</b></td><td>攻击</td><td>1</td><td>1</td><td>3</td><td>6</td><td>0</td><td>造成 3 点伤害；目标有护盾时本次伤害 ×3（9 点）；同一时点绝对优先攻击护盾；若击碎护盾，溢出伤害 ÷3 向上取整后计入生命。</td></tr>
+                <tr><td><b class="cname split">⑂ 分裂</b></td><td>瞬发法术</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>瞬发：在当前位置开启 2 格并行支线；不占主指令编程槽、不推进主时间轴。<b>支线内卡牌能耗 −1（最低 0）</b>。</td></tr>
+                <tr><td><b class="cname shield">⬡ 护盾</b></td><td>防御</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>获得 <b>7</b> 点护盾。</td></tr>
+                <tr><td><b class="cname heal">✚ 治疗</b></td><td>恢复</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>恢复当前治疗量（抽到时 4，不超过上限）。留在手里时，每个新回合开始 +1（抽到回合不变）；连续 3 回合未打出则烧毁。</td></tr>
+                <tr><td><b class="cname scripture">≡ 经文</b></td><td>即时法术</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>直接从手牌释放，不占魔杖槽位：<b>抽 2 张牌</b>。</td></tr>
+                <tr><td><b class="cname meditate">◉ 冥想</b></td><td>即时法术</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>直接从手牌释放：下回合手牌上限 +2/+3/+4（在基础手牌上限 4/6/8 上叠加），并抽牌至该上限；本回合法杖长度 −1/−2/−3（按当前阶段），后方对应槽位不可用。</td></tr>
+                <tr><td><b class="cname memory">❐ 记忆</b></td><td>即时法术</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>从牌库顶至多 <b>3</b> 张中选 1 张加入手牌，其余放入回收区。</td></tr>
+                <tr><td><b class="cname recall">↩ 回流</b></td><td>即时法术</td><td>1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>从回收区最近的至多 <b>3</b> 张中选 1 张加入手牌，其余放回回收区。</td></tr>
+                <tr><td><b class="cname respite">≈ 喘息</b></td><td>即时法术</td><td><b>0</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td><b>抽 1 张牌</b>；本回合能量 <b>+2</b>；本回合编译长度 <b>−1</b>。不改变能量上限与手牌上限。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rule-note"><b>v1.1.3 根源卡规则（v1.1.4 沿用）：</b>表中全部 <b>10</b> 张卡牌都是根源卡，法力消耗固定为 <b>1</b>（普通子弹 / 穿甲弹 / 分裂 / 护盾 / 治疗由此前的 2–3 费统一改为 1；经文 / 冥想 / 记忆 / 回流仍为 1）。<strong>喘息</strong>卡面明示「0 消耗」，作为特例为 <b>0</b> 费；若将根源卡固定 1 费也套用于喘息，会与卡面矛盾，故按卡面特例处理。前五张是经魔杖释放的卡牌，具有「能量消耗 / 施法速度 / 威力 / 攻击范围 / 扩散范围」五项属性；后五张是即时法术，直接从手牌释放，不占魔杖槽位、不进入时间轴，因此速度、威力、射程、扩散均标为「—」。<b>v1.1.4：分裂支线内卡牌能耗 −1（最低 0），当前支线牌实际为 0 费；穿甲弹与喘息效果见上表。</b>详细裁决见第 04 / 06 / 10 节。</p>
+        </section>
+
+        <section class="rule-sec" id="rule-deck">
+          <h3><span>08</span>牌库、回收区与卡组</h3>
+          <ul class="rule-list">
+            <li><b>标准牌组 · 25 张（v1.1.4，沿用 v1.1.3 构成）</b>：普通子弹 ×6、穿甲弹 ×4、分裂 ×3、护盾 ×3、治疗 ×3，再加即时法术：经文 ×2、冥想 ×1、记忆 ×1、回流 ×1、喘息 ×1（共 6 张即时法术）。标准牌组本身满足下面所有限制。</li>
+            <li><b>牌库上限 25 张</b>：你可以从<strong>图鉴</strong>预览全部 10 种卡牌的信息，并在<strong>卡组构筑</strong>中从图鉴选择卡牌、调整每种牌的张数。用于对战的己方牌库为 1–25 张；对手使用 25 张标准牌组。</li>
+            <li><b>即时法术携带限制</b>：一套牌库中，五张即时法术合计不得超过 <b>10</b> 张，且<strong>单种即时法术不得超过 2 张</strong>（经文 / 冥想 / 记忆 / 回流 / 喘息分别计算）。现在正好 5 种 × 单种最多 2 张 = 合计自然最多 <b>10</b> 张，与上限一致。</li>
+            <li><b>卡组栏上限 5 副</b>：图鉴旁的「卡组」界面最多保存 <b>5</b> 副卡组（含初始的标准卡组），可新建、改名、增删卡牌、保存并选用、删除。保存时会校验牌库张数与即时法术限制；只有合法卡组可以保存并用于下一场对局。卡组与当前选用状态保存在浏览器本地存储，刷新页面仍在。</li>
+            <li><b>手牌上限随阶段变化（v1.1.2）</b>：基础手牌上限 = 该阶段魔杖长度上限（2 / 4 / 6，不计算冥想影响）+ 2 = <b>4 / 6 / 8</b>。抽牌时若手牌已达当前上限，多抽的牌不进入手牌，直接进入回收区。冥想生效的下一回合在基础上限上再加 +2 / +3 / +4（并抽牌至该上限）。</li>
+            <li><b>回收</b>：每回合结算完毕后，本回合写出的所有牌进入回收区；未使用的牌留在手里。</li>
+            <li><b>洗牌</b>：牌库抽空时，将回收区洗回牌库再抽。若牌库与回收区都空，则抽不到牌。「记忆」查看牌库顶不足 3 张时，同样会把回收区洗回补足；正在结算的那张牌尚未进入回收区。</li>
+            <li><b>烧毁区</b>：连续 3 回合未打出的「治疗」在新回合开始时烧毁，进入烧毁区并移出本局；烧毁的牌<b>不进回收区</b>，不会被洗回牌库。界面上的「烧毁」计数记录双方本局已烧毁的治疗张数。</li>
+            <li><b>跨回合保留</b>：未用完的手牌、剩余护盾都会保留到下一回合（未用完的能量不保留；留手的治疗会在新回合开始成长，超过时限则烧毁）。</li>
+          </ul>
+        </section>
+
+        <section class="rule-sec" id="rule-win">
+          <h3><span>09</span>胜负与死斗</h3>
+          <ul class="rule-list">
+            <li>一方生命值降到 <b>0</b>：对方获胜。</li>
+            <li>同一时刻双方都降到 0：<b>平局</b>。</li>
+<li>一方<b>无可编写的卡牌</b>（抽牌后手牌为空，或能量既不足以支付任意一张魔杖牌，也不足以释放任意一张即时法术）：立即判负；双方同时无牌可编则平局。手中有可支付的即时法术时不会触发此判负。</li>
+<li><b>允许空过</b>：一方或双方都可以在某个回合不装填任何卡牌并直接确认编程；空过保留全部手牌与能量，只是本回合没有自己的指令可结算。空过不等于「无可编写」——后者只在抽牌后确实连一张能装填的牌都没有时触发。</li>
+            <li>死斗期每个回合结束时，双方受到「当前回合数 − 10」点死斗侵蚀（无视护盾）。若被侵蚀致死，对方获胜；同时归零则平局。</li>
+<li>若一整回合双方均未分出胜负，则进入下一回合（双方都空过也算一个回合）；对局最终一定会因生命耗尽或死斗侵蚀结束。</li>
+          </ul>
+        </section>
+
+        <section class="rule-sec" id="rule-notes">
+          <h3><span>10</span>本版数值裁定</h3>
+          <p>设计稿 v1.0.0 明确给出了卡牌效果、伤害、护盾/治疗量、施法速度、三阶段上限与抽牌数、20 张牌库及 8 张手牌上限；v1.0.1 修改了编辑方式、结算视图与分裂（瞬发法术）；v1.0.2 调整了护盾与治疗；v1.1.0 引入四种即时法术、牌库 25 张与图鉴 / 卡组系统；v1.1.1 把空指令全部改为等待、重做冥想，并把三阶段编程上限缩短为 2 / 4 / 6；v1.1.2 将手牌上限改为魔杖长度上限 + 2（不算冥想的影响）；v1.1.3 将全部 10 张卡牌设为能耗 1 的根源卡（喘息 0 费特例），并新增即时法术「喘息」；v1.1.4 补丁：喘息改为“抽 1 张牌、能量 +2、编译长度 −1”，分裂支线能耗 −1，穿甲弹击碎护盾时溢出伤害 ÷3 向上取整，能量上限改为法杖基础长度 +1（死斗 +2 = 3 / 5 / 8）；<strong>v1.1.5：同一时点穿甲弹绝对优先攻击护盾</strong>。以下为实现时补全的细则：</p>
+          <p class="rule-note"><b>命名</b>：自 v1.1.5 起，本作对外定名为「<strong>指令魔杖·起源</strong>」，作为<strong>基础版</strong>；以后平衡/数值微调沿用此名，不再改名。内部规则版本号（v1.1.5）仅作变更记录。</p>
+          <ul class="rule-list compact">
+            <li><b>v1.1.4 能量上限</b>：能量上限 = 该阶段魔杖基础长度 + <b>1</b>；<strong>死斗期 +2</strong>（均<strong>不计冥想</strong>）= 发育 <b>3</b> / 成熟 <b>5</b> / 死斗 <b>8</b>（v1.1.3 曾是 4 / 6 / 8）。`phase.energy` 为 3 / 5 / 8，`baseEnergyLimitForTurn` 按阶段返回同值。冥想和喘息的“本回合法杖缩短”只改有效编程上限，不改写能量上限或手牌上限；每回合开始回满。喘息给予的 +2 是额外当前能量，可暂时超过上限。</li>
+            <li><b>v1.1.4 喘息</b>：即时法术、0 消耗。`castInstant('respite')` 先 `drawOne` 抽 1 张（受当前手牌上限约束），再 <b>energy +2</b>、`respitePenalty +1`（本回合法杖最后 1 格不可编译）；返回 `drawn / energyGain / energy / respitePenalty / capacity`，牌进回收区。与冥想惩罚叠加、下回合清零、不降手牌上限/能量上限、多次叠加；AI 每回合最多 1 张。</li>
+            <li><b>v1.1.4 支线能耗 −1</b>：`cardEnergyCost(card, inBranch)` = `max(0, CARDS[card].cost − (inBranch ? 1 : 0))`。`analyzeProgram` 对分裂后的两个扁平令牌按支线计费；`boardEnergyUsed` 对支线牌逐张减 1（分裂本身仍 1 费）；`boardQuickAdd` 若会把牌放入开放支线则按折后价检查能量。当前可进支线的四张根源卡原价 1，实际均为 <b>0 费</b>；主牌与分裂仍 1 费。</li>
+            <li><b>v1.1.5 穿甲弹绝对优先</b>：同一目标同一时点先按“防御结算后的护盾 > 0”为所有攻击判定 ×3；逐击分配护盾时，所有带 `pierceOverflowDivisor` 的穿甲弹排在所有普通攻击之前，组内以原始事件下标稳定排序（仍按时间轴显示顺序）。之后再按 v1.1.4 的规则计算：若该时点开始有盾、结算完盾为 0，每张触发了 ×3 的穿甲弹溢出为 `ceil(overflowRaw / 3)`，记 `overflowReduced / overflowDivisor / hpDamage`，否则普通溢出/未破盾的0溢出。`frame.events` 的显示顺序不变，仅护盾分配顺序改变；生命伤害汇总后同时扣减。</li>
+            <li><b>v1.1.4 穿甲溢出 ÷3↑（历史顺序，已被 v1.1.5 的穿甲优先取代）</b>：v1.1.4 曾让同刻全部攻击按时间轴显示顺序抵扣护盾；溢出 ÷3↑ 与 `shieldBroken / overflowRaw / hpDamage` 等字段继续沿用。</li>
+            <li><b>v1.1.3 根源卡（沿用）</b>：全部 10 张卡牌（普通子弹、穿甲弹、分裂、护盾、治疗、经文、冥想、记忆、回流、喘息）都是<strong>根源卡</strong>，法力消耗固定为 <b>1</b>；<strong>喘息</strong>卡面另行明示「0 消耗」，按卡面特例取 <b>0</b>（这是 Docs 中“喘息0消耗”与“根源卡固定1费”两处文字冲突时本版的裁定）。</li>
+            <li><b>v1.1.3 能量上限（历史，已被 v1.1.4 改为 3 / 5 / 8）</b>：v1.1.3 时能量上限 = 该阶段魔杖基础长度 + 2 = 4 / 6 / 8（原 10 / 20 / 40）。</li>
+            <li><b>v1.1.3 喘息（历史，已被 v1.1.4 增加抽 1 张牌）</b>：v1.1.3 的喘息只 +2 能量并令有效法杖 −1，不抽牌。</li>
+            <li><b>v1.1.3 标准牌组</b>：保持 25 张 = 普通子弹 <b>6</b>、穿甲弹 4、分裂 3、护盾 3、治疗 3、经文 2、冥想 1、记忆 1、回流 1、喘息 1（从原普通子弹 7 中移 1 张换成喘息）。即时法术共 5 种，单种 ≤2 且合计 ≤10，现在合计自然最多正好 10 张；全部 10 种卡牌均为根源卡。</li>
+            <li><b>v1.1.1 编程上限（历史）</b>：发育 / 成熟 / 死斗三阶段的基础编程上限由 3 / 6 / 12 改为 <b>2 / 4 / 6</b>。主指令 + 等待占用槽位；分裂、支线和支线牌不占。能量上限在 v1.1.3 曾改为 4 / 6 / 8，v1.1.4 又改为 3 / 5 / 8；抽牌数仍为 2 / 3 / 6。</li>
+            <li><b>v1.1.1 等待</b>：旧「空指令」全部替换为内置指令「等待」（不是卡组卡牌，不能从手牌装填）。等待占 1 个编程槽、不耗能、速度 <b>1</b>：从 t0 读取到它时主时间前进 1，并在该时点留下一个「等待」事件，<b>本时点不结算</b>。它只跳过己方该时点的效果，不跳过对手同刻的指令；它会让后续主牌与支线整体推迟 1 个时刻。点击未编程槽填入等待；点击等待可移除；卸下主牌在原位留下等待；支线空位仍只是空位、不耗时。等待不会进入回收区、不计入手牌或出牌统计。</li>
+            <li><b>v1.1.1 冥想（重做）</b>：下回合手牌上限 <b>+2 / +3 / +4</b>（按<strong>下回合生效时</strong>所处阶段：发育 +2、成熟 +3、死斗 +4），并在下一回合开始直接<strong>抽牌至该手牌上限</strong>（替代该回合常规抽牌；抽牌后恢复常规）。本回合<strong>法杖长度 −1 / −2 / −3</strong>（按<strong>施放时</strong>所处阶段：发育 −1、成熟 −2、死斗 −3），法杖后方对应槽位不可放置卡牌；下回合开始时法杖长度恢复阶段上限。多次冥想的手牌上限加成与本回合法杖惩罚均可叠加（法杖最低 0 格）；本版 AI 每回合至多使用一张。若当前已占槽超过冥想后的法杖长度，界面要求先卸下超出的牌才能释放冥想。</li>
+            <li><b>v1.1.2 基础手牌上限</b>：某回合的基础手牌上限 = <code>phaseForTurn(turn).capacity + 2</code>，且使用阶段基础值、不扣冥想惩罚：发育 2+2=<b>4</b>、成熟 4+2=<b>6</b>、死斗 6+2=<b>8</b>。冥想的下回合 +2/+3/+4 在此之上叠加：例如成熟期施放的冥想，下回合手牌上限为 6+3=<b>9</b>；死斗期为 8+4=<b>12</b>；发育期若下回合仍发育为 4+2=<b>6</b>，若下回合进入成熟则为 6+3=<b>9</b>。多次冥想叠加。<code>side.handLimit</code> 每回合在 <code>startTurn</code> 按此计算，<code>turnInfo.handLimit</code> 记录该值。</li>
+            <li><b>v1.1.2 上限过期后的手牌</b>：冥想的手牌上限加成只作用于下一回合；加成过期后若手中仍有超过当前基础手牌上限的牌，本版<strong>不强制弃牌</strong>，手牌保留，但<strong>手牌未降到当前上限以下前，新抽到的牌都不进入手牌、直接进回收区</strong>。若你希望超限时自动弃牌，需要另行制定弃牌规则。</li>
+            <li><b>v1.1.1 手牌上限（历史口径，已被 v1.1.2 取代）</b>：v1.1.1 固定手牌上限 8，冥想生效的下一回合提高到 8+加成=10/11/12，过期后不强制弃牌。</li>
+            <li><b>v1.1.0 牌库</b>：标准牌组扩为 <b>25 张</b>＝原有 20 张（普通子弹 7 / 穿甲弹 4 / 分裂 3 / 护盾 3 / 治疗 3）＋经文 2 / 冥想 1 / 记忆 1 / 回流 1。自建牌库允许 1–25 张；即时法术合计 ≤10、单种即时法术 ≤2；卡组栏最多保存 <b>5</b> 副（含标准卡组）。</li>
+            <li><b>v1.1.0 即时法术定义</b>：经文、冥想、记忆、回流属 <code>kind:'quick'</code>，只能在自己的编程阶段从手牌直接释放（拖动出手牌区、点击或数字键），<b>不能写入魔杖或支线</b>，不占编程槽、不进时间轴、不耗施法速度。它们与「分裂」的瞬发法术是两种不同机制。</li>
+            <li><b>v1.1.0 能耗</b>：设计稿未规定即时法术的能耗；四张统一为 <b>1</b> 点，释放时立即扣除。剩余能量仍可用于编写魔杖。立即法术结算完成后才进入回收区。</li>
+            <li><b>v1.1.0 经文</b>：立即抽 2 张；同正常抽牌一样受手牌上限 8 约束，溢出进回收区；牌库空时先洗回回收区（不含正在结算的经文）。</li>
+            <li><b>v1.1.0 冥想（历史口径，已被 v1.1.1 重做取代）</b>：v1.1.0 曾把它实现为下回合抽牌数改为 4、多张不叠加；v1.1.1 起按上一条新规则执行。</li>
+            <li><b>v1.1.0 记忆</b>：查看牌库顶至多 3 张，选 1 张加入手牌，其余放入回收区。牌库不足 3 张时，先按抽牌惯例把回收区洗回补足；牌库与回收区都空则空发并进回收区。未选中的牌按候选顺序放入回收区。</li>
+            <li><b>v1.1.0 回流</b>：从回收区最近的至多 3 张中选 1 张加入手牌，其余按原顺序放回回收区。回收区空则空发。「回流」自己尚未进入回收区，因此不会选到自己。</li>
+            <li><b>v1.1.0 选牌时点</b>：记忆 / 回流的候选来自牌堆 / 回收区的卡牌（无实例）；选到「治疗」时生成全新的 4 点 / 持有 0 实例。候选选择完成前不能确认编程或释放其他即时法术。</li>
+            <li>生命上限为 <b>40</b>；每回合开始能量回满，不在回合间累计。</li>
+            <li>v1.0.0–v1.1.2 能耗：普通子弹 2、穿甲弹 3、分裂 2、护盾 2、治疗 2；v1.1.3 起这些根源卡均为 1（喘息 0）。射程 / 扩散：普通子弹 8/1、穿甲弹 6/0，其余 0/0。</li>
+            <li>v1.0.0–v1.0.2 标准牌组构成 7 / 4 / 3 / 3 / 3；v1.1.0 起标准牌组为 25 张（加经文 2 / 冥想 1 / 记忆 1 / 回流 1）；v1.1.3 起为普通子弹 6 + 原其他 4 种 + 经文 2 / 冥想 1 / 记忆 1 / 回流 1 / 喘息 1。</li>
+            <li>v1.0.2：<b>护盾改为 7 点</b>（+6 → +7）。</li>
+            <li>v1.0.2：<b>治疗抽到时为 4 点、持有 0 回合</b>；之后的每个新回合开始时，留在手里的治疗治疗量 +1、持有回合计 +1（抽到回合不变）。<b>连续 3 回合未打出则烧毁</b>：抽到回合算第 1 个未打出回合，所以能在 4 / 5 / 6 点的三个回合里打出，再下个回合开始时烧毁并移出本局（不进回收区、不被洗回）。</li>
+            <li>v1.0.2：<b>「分裂」暂不修改</b>。v1.1.0 文档没有给出分裂的新数值或额外配合规则，因此分裂仍保持 v1.0.2 的瞬发法术定义（速度 0、走魔杖、开启 2 格支线；v1.1.3 根源卡固定 1 费）。</li>
+            <li>同一时刻先护盾 / 治疗、后攻击；穿甲看防御后的护盾是否 &gt; 0；v1.1.5 起同刻穿甲弹绝对优先抵扣护盾，再轮到普通攻击（各组内部按时间轴顺序），生命伤害汇总后同时扣减。</li>
+            <li>「分裂」是瞬发法术：施法速度 0，不占主指令编程槽、不推进主时间轴；它自身作为瞬发事件落在所在时刻。支线允许留空（空位不生效）。</li>
+            <li>v1.0.1（等待规则已被 v1.1.1 取代）：旧版空指令占槽但读取时跳过、不耗时、不耗能；v1.1.1 起这一位置改为「等待」，占槽但速度 1、消耗时点而不结算。点击卸下、拖动重排、提前结算 / 恢复支线的操作仍保留。</li>
+            <li>能量与手牌上限随阶段：v1.0.2 时为 10 / 20 / 40 与固定 8；v1.1.2 把手牌上限改为 4 / 6 / 8；v1.1.3 把能量上限改为 4 / 6 / 8；v1.1.4 再把能量上限改为 3 / 5 / 8。抽牌/能量的“过剩”机制本身未改。</li>
+<li><b>允许空过</b>：确认编程时可以不装填任何卡牌（也可以只有等待指令）直接确认；空过不消耗手牌与能量。若只放等待，仍会按等待的时点推进时间轴（等待事件不结算）。抽牌后无任何可用的牌时仍立即判负。</li>
+            <li>死斗侵蚀在每回合所有指令结算完毕、且尚未分胜负时结算，直接扣生命、无视护盾。</li>
+            <li>射程判定使用双方相距 6 格的固定决斗场距离。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 确认弹窗 -->
+<div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card confirm-card">
+    <div class="kicker">PAUSE</div>
+    <h3 id="confirmTitle">重新开始？</h3>
+    <p id="confirmText">当前对局进度将丢失。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="confirmCancelBtn">取消</button>
+      <button type="button" class="btn primary" id="confirmOkBtn">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 结算弹窗 -->
+<div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="modal-card result-card" id="resultCard">
+    <div class="kicker" id="resultKicker">DUEL COMPLETE</div>
+    <div class="result-emblem" id="resultEmblem">✦</div>
+    <h2 id="resultTitle">胜利</h2>
+    <p id="resultSub"></p>
+    <div class="result-stats" id="resultStats"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="resultBackBtn">返回标题</button>
+      <button type="button" class="btn primary" id="resultAgainBtn">再战一局</button>
+    </div>
+  </div>
+</div>
+
+<!-- 图鉴与卡组构筑 -->
+<div id="collectionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
+  <div class="modal-card collection-card">
+    <header class="collection-head">
+      <div>
+    <div class="kicker">CODEX &amp; DECKS · 指令魔杖·起源</div>
+        <h2 id="collectionTitle">奥术图鉴与卡组</h2>
+      </div>
+      <button type="button" class="modal-close" id="collectionCloseBtn" aria-label="关闭图鉴与卡组">✕</button>
+    </header>
+    <div class="collection-tabs" role="tablist" aria-label="图鉴与卡组">
+        <button type="button" class="collection-tab active" data-collection-tab="codex" role="tab" aria-selected="true">图鉴 <small>CODEX · 10</small></button>
+      <button type="button" class="collection-tab" data-collection-tab="decks" role="tab" aria-selected="false">卡组构筑 <small>DECKS · 上限 5</small></button>
+    </div>
+    <div class="collection-body">
+      <section id="codexPanel" class="collection-panel">
+        <div id="codexGrid" class="codex-grid"></div>
+      </section>
+      <section id="deckPanel" class="collection-panel hidden">
+        <div id="deckBuilder"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 记忆 / 回流：从候选牌中必须选择一张 -->
+<div id="instantChoiceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="instantChoiceTitle">
+  <div class="modal-card instant-choice-card">
+    <div class="kicker" id="instantChoiceKicker">QUICK SPELL · CHOOSE ONE</div>
+    <h3 id="instantChoiceTitle">记忆</h3>
+    <p class="instant-choice-sub" id="instantChoiceSub"></p>
+    <div id="instantChoiceOptions" class="instant-choice-options"></div>
+    <p class="instant-choice-note" id="instantChoiceNote">必须选择一张；按 1–3 也可选择。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

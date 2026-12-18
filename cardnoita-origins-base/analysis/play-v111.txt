@@ -1,0 +1,83 @@
+Cardnoita v1.1.1 实际界面试玩：无头 Chrome 1440×900；玩家与对手都用 normal 策略；玩家侧由真实 DOM 点击完成。
+
+===== 第 1 局 =====
+T01 develop | HP 40/40 盾 0/0 | 能量 10→9 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 scripture；魔杖：shield→pierce；占槽 2/2；终 HP 40/37 盾 2/0
+T02 develop | HP 40/37 盾 2/0 | 能量 10→10 | 手牌 3/8（上限）| 杖 2（冥想扣0）
+    即时 —；魔杖：shot→shot；占槽 2/2；终 HP 40/34 盾 2/0
+T03 develop | HP 40/34 盾 2/0 | 能量 10→9 | 手牌 3/8（上限）| 杖 2（冥想扣0）
+    即时 memory；魔杖：heal→heal→split；占槽 2/2；终 HP 40/38 盾 2/7
+T04 mature | HP 40/38 盾 2/7 | 能量 20→20 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：pierce→heal→pierce；占槽 3/4；终 HP 26/33 盾 0/0
+T05 mature | HP 26/33 盾 0/0 | 能量 20→19 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 meditate；魔杖：shield→shot；占槽 2/2；终 HP 18/33 盾 0/2
+T06 mature | HP 18/33 盾 0/2 | 能量 20→19 | 手牌 11/11（上限）| 杖 4（冥想扣0）
+    即时 recall；魔杖：shield→shield→pierce→shot→split→shot→shot→split→shot；占槽 4/4；终 HP 13/6 盾 0/0
+T07 mature | HP 13/6 盾 0/0 | 能量 20→18 | 手牌 4/8（上限）| 杖 4（冥想扣0）
+    即时 memory、meditate；魔杖：shield→heal→split；占槽 2/2；终 HP 18/6 盾 2/7
+T08 mature | HP 18/6 盾 2/7 | 能量 20→18 | 手牌 11/11（上限）| 杖 4（冥想扣0）
+    即时 scripture、scripture；魔杖：heal→shield→pierce→shot→split→shot→shot→split；占槽 4/4；终 HP 19/0 盾 7/0 | 胜者 you（hp）
+局终：{"turn":8,"winner":"you","reason":"hp","youHp":19,"foeHp":0,"deathmatch":false,"hpDamageYou":51,"healYou":13,"shieldYou":42}
+
+===== 第 2 局 =====
+T01 develop | HP 40/40 盾 0/0 | 能量 10→10 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 —；魔杖：split→shot；占槽 0/2；终 HP 40/35 盾 0/0
+T02 develop | HP 40/35 盾 0/0 | 能量 10→9 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 meditate；魔杖：shot；占槽 1/1；终 HP 30/30 盾 0/14
+T03 develop | HP 30/30 盾 0/14 | 能量 10→10 | 手牌 10/10（上限）| 杖 2（冥想扣0）
+    即时 —；魔杖：split→shield→pierce→pierce；占槽 1/2；终 HP 30/40 盾 2/3
+T04 mature | HP 30/40 盾 2/3 | 能量 20→19 | 手牌 8/8（上限）| 杖 4（冥想扣0）
+    即时 scripture；魔杖：shield→pierce→shot→heal；占槽 4/4；终 HP 20/29 盾 0/0
+T05 mature | HP 20/29 盾 0/0 | 能量 20→20 | 手牌 7/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：shot→heal→shot→split→shot→shield→heal；占槽 4/4；终 HP 17/18 盾 7/0
+T06 mature | HP 17/18 盾 7/0 | 能量 20→18 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 memory、recall；魔杖：shot→shot→pierce；占槽 3/4；终 HP 15/5 盾 0/0
+T07 mature | HP 15/5 盾 0/0 | 能量 20→20 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：pierce→pierce→pierce；占槽 3/4；终 HP 12/0 盾 0/0 | 胜者 you（hp）
+局终：{"turn":7,"winner":"you","reason":"hp","youHp":12,"foeHp":0,"deathmatch":false,"hpDamageYou":54,"healYou":15,"shieldYou":21}
+
+===== 第 3 局 =====
+T01 develop | HP 40/40 盾 0/0 | 能量 10→9 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 meditate；魔杖：shot；占槽 1/1；终 HP 32/35 盾 0/0
+T02 develop | HP 32/35 盾 0/0 | 能量 10→7 | 手牌 10/10（上限）| 杖 2（冥想扣0）
+    即时 scripture、scripture、recall；魔杖：shield→pierce→split；占槽 2/2；终 HP 29/32 盾 0/0
+T03 develop | HP 29/32 盾 0/0 | 能量 10→10 | 手牌 8/8（上限）| 杖 2（冥想扣0）
+    即时 —；魔杖：shot→heal；占槽 2/2；终 HP 31/27 盾 0/0
+T04 mature | HP 31/27 盾 0/0 | 能量 20→20 | 手牌 8/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：shot→heal→split→shot→shot→pierce→shot；占槽 4/4；终 HP 27/4 盾 0/0
+T05 mature | HP 27/4 盾 0/0 | 能量 20→20 | 手牌 4/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：heal→pierce→shield→split；占槽 3/4；终 HP 33/4 盾 7/12
+T06 mature | HP 33/4 盾 7/12 | 能量 20→20 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：shot→heal→shot；占槽 3/4；终 HP 30/8 盾 0/2
+T07 mature | HP 30/8 盾 0/2 | 能量 20→20 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：shield→split→shield；占槽 1/4；终 HP 30/16 盾 0/2
+T08 mature | HP 30/16 盾 0/2 | 能量 20→16 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 scripture、scripture、memory、meditate；魔杖：shield→pierce；占槽 2/2；终 HP 28/16 盾 0/7
+T09 mature | HP 28/16 盾 0/7 | 能量 20→19 | 手牌 11/11（上限）| 杖 4（冥想扣0）
+    即时 recall；魔杖：heal→pierce→heal→shot→split→shot→shot；占槽 4/4；终 HP 29/6 盾 0/0
+T10 mature | HP 29/6 盾 0/0 | 能量 20→20 | 手牌 7/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：shield→shield→heal→split→shot→pierce；占槽 3/4；终 HP 33/0 盾 14/0 | 胜者 you（hp）
+局终：{"turn":10,"winner":"you","reason":"hp","youHp":33,"foeHp":0,"deathmatch":false,"hpDamageYou":52,"healYou":34,"shieldYou":49}
+
+===== 第 4 局 =====
+T01 develop | HP 40/40 盾 0/0 | 能量 10→9 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 memory；魔杖：shot→shield；占槽 2/2；终 HP 33/35 盾 0/0
+T02 develop | HP 33/35 盾 0/0 | 能量 10→10 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 —；魔杖：pierce→pierce；占槽 2/2；终 HP 28/29 盾 0/0
+T03 develop | HP 28/29 盾 0/0 | 能量 10→9 | 手牌 2/8（上限）| 杖 2（冥想扣0）
+    即时 scripture；魔杖：shield→shot；占槽 2/2；终 HP 28/29 盾 2/2
+T04 mature | HP 28/29 盾 2/2 | 能量 20→19 | 手牌 4/8（上限）| 杖 4（冥想扣0）
+    即时 scripture；魔杖：split→shot→shield→shot→heal；占槽 2/4；终 HP 27/33 盾 0/0
+T05 mature | HP 27/33 盾 0/0 | 能量 20→19 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 recall；魔杖：shot→pierce→shot；占槽 3/4；终 HP 12/26 盾 0/0
+T06 mature | HP 12/26 盾 0/0 | 能量 20→19 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 meditate；魔杖：shot→heal；占槽 2/2；终 HP 11/26 盾 0/2
+T07 mature | HP 11/26 盾 0/2 | 能量 20→20 | 手牌 11/11（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：shot→shield→shield→shot→split→shield→shot；占槽 4/4；终 HP 8/26 盾 0/0
+T08 mature | HP 8/26 盾 0/0 | 能量 20→20 | 手牌 7/8（上限）| 杖 4（冥想扣0）
+    即时 —；魔杖：heal→pierce→heal→heal→split→shot→shot；占槽 4/4；终 HP 9/14 盾 0/0
+T09 mature | HP 9/14 盾 0/0 | 能量 20→18 | 手牌 3/8（上限）| 杖 4（冥想扣0）
+    即时 scripture、memory；魔杖：pierce→pierce→shot→pierce；占槽 4/4；终 HP 0/7 盾 0/0 | 胜者 foe（hp）
+局终：{"turn":9,"winner":"foe","reason":"hp","youHp":0,"foeHp":7,"deathmatch":false,"hpDamageYou":54,"healYou":23,"shieldYou":42}
+
+ERRORS []
