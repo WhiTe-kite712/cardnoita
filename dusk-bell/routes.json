@@ -1,0 +1,367 @@
+{
+  "mode": "routes",
+  "n": 380,
+  "start": 510001,
+  "results": [
+    {
+      "level": "normal",
+      "key": "ember",
+      "attempts": 380,
+      "clears": 67,
+      "rate": 17.632,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 255,
+          "played": 652,
+          "pct": 67.105
+        },
+        {
+          "enemy": "hard",
+          "entered": 255,
+          "victories": 132,
+          "played": 413,
+          "pct": 51.765
+        },
+        {
+          "enemy": "plus",
+          "entered": 132,
+          "victories": 67,
+          "played": 199,
+          "pct": 50.758
+        }
+      ]
+    },
+    {
+      "level": "normal",
+      "key": "tide",
+      "attempts": 380,
+      "clears": 56,
+      "rate": 14.737,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 257,
+          "played": 609,
+          "pct": 67.632
+        },
+        {
+          "enemy": "hard",
+          "entered": 257,
+          "victories": 127,
+          "played": 392,
+          "pct": 49.416
+        },
+        {
+          "enemy": "plus",
+          "entered": 127,
+          "victories": 56,
+          "played": 186,
+          "pct": 44.094
+        }
+      ]
+    },
+    {
+      "level": "normal",
+      "key": "binary",
+      "attempts": 380,
+      "clears": 71,
+      "rate": 18.684,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 266,
+          "played": 627,
+          "pct": 70
+        },
+        {
+          "enemy": "hard",
+          "entered": 266,
+          "victories": 147,
+          "played": 397,
+          "pct": 55.263
+        },
+        {
+          "enemy": "plus",
+          "entered": 147,
+          "victories": 71,
+          "played": 220,
+          "pct": 48.299
+        }
+      ]
+    },
+    {
+      "level": "normal",
+      "key": "all",
+      "attempts": 1140,
+      "clears": 194,
+      "rate": 17.018,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 1140,
+          "victories": 778,
+          "played": 1888,
+          "pct": 68.246
+        },
+        {
+          "enemy": "hard",
+          "entered": 778,
+          "victories": 406,
+          "played": 1202,
+          "pct": 52.185
+        },
+        {
+          "enemy": "plus",
+          "entered": 406,
+          "victories": 194,
+          "played": 605,
+          "pct": 47.783
+        }
+      ]
+    },
+    {
+      "level": "hard",
+      "key": "ember",
+      "attempts": 380,
+      "clears": 74,
+      "rate": 19.474,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 283,
+          "played": 634,
+          "pct": 74.474
+        },
+        {
+          "enemy": "hard",
+          "entered": 283,
+          "victories": 152,
+          "played": 437,
+          "pct": 53.71
+        },
+        {
+          "enemy": "plus",
+          "entered": 152,
+          "victories": 74,
+          "played": 219,
+          "pct": 48.684
+        }
+      ]
+    },
+    {
+      "level": "hard",
+      "key": "tide",
+      "attempts": 380,
+      "clears": 102,
+      "rate": 26.842,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 278,
+          "played": 603,
+          "pct": 73.158
+        },
+        {
+          "enemy": "hard",
+          "entered": 278,
+          "victories": 179,
+          "played": 411,
+          "pct": 64.388
+        },
+        {
+          "enemy": "plus",
+          "entered": 179,
+          "victories": 102,
+          "played": 254,
+          "pct": 56.983
+        }
+      ]
+    },
+    {
+      "level": "hard",
+      "key": "binary",
+      "attempts": 380,
+      "clears": 96,
+      "rate": 25.263,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 296,
+          "played": 581,
+          "pct": 77.895
+        },
+        {
+          "enemy": "hard",
+          "entered": 296,
+          "victories": 186,
+          "played": 454,
+          "pct": 62.838
+        },
+        {
+          "enemy": "plus",
+          "entered": 186,
+          "victories": 96,
+          "played": 267,
+          "pct": 51.613
+        }
+      ]
+    },
+    {
+      "level": "hard",
+      "key": "all",
+      "attempts": 1140,
+      "clears": 272,
+      "rate": 23.86,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 1140,
+          "victories": 857,
+          "played": 1818,
+          "pct": 75.175
+        },
+        {
+          "enemy": "hard",
+          "entered": 857,
+          "victories": 517,
+          "played": 1302,
+          "pct": 60.327
+        },
+        {
+          "enemy": "plus",
+          "entered": 517,
+          "victories": 272,
+          "played": 740,
+          "pct": 52.611
+        }
+      ]
+    },
+    {
+      "level": "plus",
+      "key": "ember",
+      "attempts": 380,
+      "clears": 94,
+      "rate": 24.737,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 289,
+          "played": 608,
+          "pct": 76.053
+        },
+        {
+          "enemy": "hard",
+          "entered": 289,
+          "victories": 175,
+          "played": 458,
+          "pct": 60.554
+        },
+        {
+          "enemy": "plus",
+          "entered": 175,
+          "victories": 94,
+          "played": 242,
+          "pct": 53.714
+        }
+      ]
+    },
+    {
+      "level": "plus",
+      "key": "tide",
+      "attempts": 380,
+      "clears": 112,
+      "rate": 29.474,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 293,
+          "played": 580,
+          "pct": 77.105
+        },
+        {
+          "enemy": "hard",
+          "entered": 293,
+          "victories": 201,
+          "played": 412,
+          "pct": 68.601
+        },
+        {
+          "enemy": "plus",
+          "entered": 201,
+          "victories": 112,
+          "played": 288,
+          "pct": 55.721
+        }
+      ]
+    },
+    {
+      "level": "plus",
+      "key": "binary",
+      "attempts": 380,
+      "clears": 119,
+      "rate": 31.316,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 380,
+          "victories": 309,
+          "played": 564,
+          "pct": 81.316
+        },
+        {
+          "enemy": "hard",
+          "entered": 309,
+          "victories": 195,
+          "played": 464,
+          "pct": 63.107
+        },
+        {
+          "enemy": "plus",
+          "entered": 195,
+          "victories": 119,
+          "played": 275,
+          "pct": 61.026
+        }
+      ]
+    },
+    {
+      "level": "plus",
+      "key": "all",
+      "attempts": 1140,
+      "clears": 325,
+      "rate": 28.509,
+      "stages": [
+        {
+          "enemy": "normal",
+          "entered": 1140,
+          "victories": 891,
+          "played": 1752,
+          "pct": 78.158
+        },
+        {
+          "enemy": "hard",
+          "entered": 891,
+          "victories": 571,
+          "played": 1334,
+          "pct": 64.085
+        },
+        {
+          "enemy": "plus",
+          "entered": 571,
+          "victories": 325,
+          "played": 805,
+          "pct": 56.918
+        }
+      ]
+    }
+  ]
+}

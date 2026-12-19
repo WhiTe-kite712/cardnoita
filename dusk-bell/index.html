@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>指令魔杖 · 暮钟回廊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23181133'/%3E%3Cpath d='M32 5L39 24 59 32 39 40 32 59 25 40 5 32 25 24z' fill='%23ffcd85'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1 2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 17h16c-5-5 0-13-8-13S9 12 4 17ZM10 20q2 3 4 0M12 2v2M4 4 2 7m18-3 2 3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v15"/></symbol>
+<symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M3 12h18M10 5l-7 7 7 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22C3 18 4 11 4 5l8-3 8 3c0 6 1 13-8 17Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-wait" viewBox="0 0 24 24"><path d="M5 3h14M5 21h14M7 3v4l10 10v4M7 21v-4L17 7V3"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M14 2 3 14h7l-1 8 12-13h-8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L21 5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<div id="home" class="home">
+  <section class="horizon">
+    <header class="homeHead">
+      <div class="wordmark"><svg class="ic"><use href="#i-star"/></svg>CARDNOITA</div>
+      <div id="tally"></div>
+      <nav><button data-do="guide"><svg class="ic"><use href="#i-book"/></svg>玩法</button><button data-do="craft"><svg class="ic"><use href="#i-stack"/></svg>卡组工坊</button><button class="sound" data-do="sound" aria-label="切换音效"></button></nav>
+    </header>
+    <div class="dial" aria-hidden="true"></div>
+    <div class="crest"><div class="inscription">指令魔杖 <i>✦</i> 拓展包</div><h1>暮钟回廊</h1><small>THE VESPER GALLERY</small></div>
+    <div class="mage actor hero"></div><div class="sentinel actor enemy"></div>
+    <div class="motes"></div>
+  </section>
+  <main class="foyer wrap">
+    <div class="select-head"><h2>选择出战卡组</h2><span id="loadout"></span><button class="link" data-do="exchange">牌组码 <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+    <div class="choices" id="choices"></div>
+    <section class="launch">
+      <div class="fightSettings">
+        <div class="setrow"><b>对手强度</b><div class="tiers" id="tiers"></div></div>
+        <div class="setrow subrow"><select aria-label="对方牌组" id="rival"></select><span id="tierTip"></span></div>
+      </div>
+      <div class="launchActions"><button data-do="puzzles" id="puzzleBtn" class="secondary">残局研习</button><button data-do="route" id="routeBtn" class="secondary">三钟连战</button><button class="primary gold" id="start" data-do="start">开始对决 <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+    </section>
+  </main>
+</div>
+
+<main id="duel" hidden>
+  <div class="sky">
+    <div class="motes"></div>
+    <div id="arena">
+      <div class="actor hero mage" id="youactor"></div><div class="actor enemy sentinel" id="foeactor"></div>
+      <div id="hudyou" class="hud"></div><div id="hudfoe" class="hud"></div>
+      <div class="round" id="round"></div>
+      <div id="hints" aria-live="polite"></div>
+      <div id="effects" aria-hidden="true"></div>
+    </div>
+    <nav class="duelHead">
+      <button data-do="exit"><svg class="ic"><use href="#i-left"/></svg><span>返回</span></button>
+      <button data-do="retry"><svg class="ic"><use href="#i-retry"/></svg><span>重开</span></button>
+      <div class="spacer"></div>
+      <button data-do="log">战报</button>
+      <button data-do="guide"><svg class="ic"><use href="#i-book"/></svg><span>玩法</span></button>
+      <button class="sound" data-do="sound" aria-label="切换音效"></button>
+    </nav>
+  </div>
+  <div class="console">
+    <div class="wrap desk">
+      <div class="rail" id="rail"></div>
+      <section class="bar" id="bar">
+        <div class="tools" id="tools"></div>
+        <section id="board" aria-label="魔杖编程"></section>
+        <section id="buttons"></section>
+      </section>
+      <section class="handHeader"><div id="handLabel"></div><span id="tipline"></span><button data-do="piles" id="piles"></button></section>
+      <section id="hand" class="hand" aria-label="手牌"></section>
+    </div>
+  </div>
+</main>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<div id="msg" role="status" aria-live="polite"></div><div id="hoverTip" role="tooltip" hidden></div>
+<script src="../releases/v1.1.5/cardnoita-origins-base/js/engine.js"></script>
+<script src="rules.js"></script>
+<script src="bot.js"></script>
+<script src="puzzles.js"></script>
+<script src="review.js"></script>
+<script src="practice.js"></script>
+<script src="circuit.js"></script>
+<script src="report.js"></script>
+<script src="challenge.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "n": 1550,
+  "start": 890001,
+  "tier": "plus",
+  "all": [
+    {
+      "test": "smallOpening",
+      "a": "ember",
+      "b": "tide",
+      "score": 58.95,
+      "ci": 1.65,
+      "turns": 7.7,
+      "draw": 8.03,
+      "early": 0,
+      "late": 3.71,
+      "rings": 72.79,
+      "para": 23.95,
+      "wait": 14.72
+    },
+    {
+      "test": "smallOpening",
+      "a": "ember",
+      "b": "binary",
+      "score": 55.44,
+      "ci": 1.63,
+      "turns": 5.8,
+      "draw": 10.29,
+      "early": 0,
+      "late": 0,
+      "rings": 65.29,
+      "para": 39.68,
+      "wait": 15.91
+    },
+    {
+      "test": "smallOpening",
+      "a": "tide",
+      "b": "binary",
+      "score": 51.53,
+      "ci": 1.69,
+      "turns": 8.5,
+      "draw": 6.61,
+      "early": 0,
+      "late": 12.65,
+      "rings": 52.97,
+      "para": 41.94,
+      "wait": 16.98
+    },
+    {
+      "test": "noProtection",
+      "a": "ember",
+      "b": "tide",
+      "score": 51.92,
+      "ci": 1.66,
+      "turns": 6.8,
+      "draw": 9.97,
+      "early": 0.39,
+      "late": 0.74,
+      "rings": 76.88,
+      "para": 27.03,
+      "wait": 12.91
+    },
+    {
+      "test": "noProtection",
+      "a": "ember",
+      "b": "binary",
+      "score": 45.06,
+      "ci": 1.59,
+      "turns": 4.9,
+      "draw": 11.23,
+      "early": 2.52,
+      "late": 0,
+      "rings": 68.95,
+      "para": 44.26,
+      "wait": 13.48
+    },
+    {
+      "test": "noProtection",
+      "a": "tide",
+      "b": "binary",
+      "score": 47.84,
+      "ci": 1.65,
+      "turns": 7.3,
+      "draw": 6.71,
+      "early": 0.13,
+      "late": 2.84,
+      "rings": 57.79,
+      "para": 44.67,
+      "wait": 14.46
+    },
+    {
+      "test": "clampOnly",
+      "a": "ember",
+      "b": "tide",
+      "score": 52.34,
+      "ci": 1.67,
+      "turns": 7,
+      "draw": 9.32,
+      "early": 0.26,
+      "late": 1.29,
+      "rings": 76.41,
+      "para": 26.29,
+      "wait": 12.82
+    },
+    {
+      "test": "clampOnly",
+      "a": "ember",
+      "b": "binary",
+      "score": 46.68,
+      "ci": 1.63,
+      "turns": 5.1,
+      "draw": 10.84,
+      "early": 1.42,
+      "late": 0,
+      "rings": 68.66,
+      "para": 43.65,
+      "wait": 13.21
+    },
+    {
+      "test": "clampOnly",
+      "a": "tide",
+      "b": "binary",
+      "score": 49.89,
+      "ci": 1.66,
+      "turns": 7.5,
+      "draw": 6.74,
+      "early": 0.06,
+      "late": 3.84,
+      "rings": 57.28,
+      "para": 44.38,
+      "wait": 14.68
+    },
+    {
+      "test": "full",
+      "a": "ember",
+      "b": "tide",
+      "score": 51.6,
+      "ci": 1.67,
+      "turns": 7.7,
+      "draw": 9.06,
+      "early": 0,
+      "late": 3.87,
+      "rings": 73.24,
+      "para": 26.57,
+      "wait": 14.51
+    },
+    {
+      "test": "full",
+      "a": "ember",
+      "b": "binary",
+      "score": 46.95,
+      "ci": 1.68,
+      "turns": 5.7,
+      "draw": 8.87,
+      "early": 0.13,
+      "late": 0,
+      "rings": 66.6,
+      "para": 43.92,
+      "wait": 15.23
+    },
+    {
+      "test": "full",
+      "a": "tide",
+      "b": "binary",
+      "score": 50.82,
+      "ci": 1.71,
+      "turns": 8.4,
+      "draw": 7,
+      "early": 0,
+      "late": 9.94,
+      "rings": 55.92,
+      "para": 44.97,
+      "wait": 16.67
+    }
+  ],
+  "configs": {
+    "smallOpening": {
+      "numbers": {
+        "opening": 2
+      }
+    },
+    "noProtection": {
+      "numbers": {
+        "half": false,
+        "aftershield": 0
+      }
+    },
+    "clampOnly": {
+      "numbers": {
+        "aftershield": 0
+      }
+    },
+    "full": {
+      "numbers": {}
+    }
+  }
+}

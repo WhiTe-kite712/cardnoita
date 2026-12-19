@@ -1,0 +1,21 @@
+{
+  "smallOpening": {
+    "numbers": {
+      "opening": 2
+    }
+  },
+  "noProtection": {
+    "numbers": {
+      "half": false,
+      "aftershield": 0
+    }
+  },
+  "clampOnly": {
+    "numbers": {
+      "aftershield": 0
+    }
+  },
+  "full": {
+    "numbers": {}
+  }
+}

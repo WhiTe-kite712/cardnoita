@@ -1,0 +1,127 @@
+{
+  "mode": "tiers",
+  "n": 550,
+  "start": 226051,
+  "results": [
+    {
+      "opponent": "easy",
+      "key": "ember",
+      "games": 1100,
+      "wins": 805,
+      "losses": 194,
+      "draws": 101,
+      "score": 77.773,
+      "margin": 2.185
+    },
+    {
+      "opponent": "easy",
+      "key": "tide",
+      "games": 1100,
+      "wins": 916,
+      "losses": 143,
+      "draws": 41,
+      "score": 85.136,
+      "margin": 2.066
+    },
+    {
+      "opponent": "easy",
+      "key": "binary",
+      "games": 1100,
+      "wins": 840,
+      "losses": 204,
+      "draws": 56,
+      "score": 78.909,
+      "margin": 2.156
+    },
+    {
+      "opponent": "easy",
+      "key": "all",
+      "games": 3300,
+      "wins": 2561,
+      "losses": 541,
+      "draws": 198,
+      "score": 80.606,
+      "margin": 1.242
+    },
+    {
+      "opponent": "normal",
+      "key": "ember",
+      "games": 1100,
+      "wins": 605,
+      "losses": 352,
+      "draws": 143,
+      "score": 61.5,
+      "margin": 2.333
+    },
+    {
+      "opponent": "normal",
+      "key": "tide",
+      "games": 1100,
+      "wins": 661,
+      "losses": 363,
+      "draws": 76,
+      "score": 63.545,
+      "margin": 2.661
+    },
+    {
+      "opponent": "normal",
+      "key": "binary",
+      "games": 1100,
+      "wins": 639,
+      "losses": 398,
+      "draws": 63,
+      "score": 60.955,
+      "margin": 2.438
+    },
+    {
+      "opponent": "normal",
+      "key": "all",
+      "games": 3300,
+      "wins": 1905,
+      "losses": 1113,
+      "draws": 282,
+      "score": 62,
+      "margin": 1.402
+    },
+    {
+      "opponent": "hard",
+      "key": "ember",
+      "games": 1100,
+      "wins": 551,
+      "losses": 423,
+      "draws": 126,
+      "score": 55.818,
+      "margin": 2.356
+    },
+    {
+      "opponent": "hard",
+      "key": "tide",
+      "games": 1100,
+      "wins": 592,
+      "losses": 428,
+      "draws": 80,
+      "score": 57.455,
+      "margin": 2.662
+    },
+    {
+      "opponent": "hard",
+      "key": "binary",
+      "games": 1100,
+      "wins": 569,
+      "losses": 453,
+      "draws": 78,
+      "score": 55.273,
+      "margin": 2.255
+    },
+    {
+      "opponent": "hard",
+      "key": "all",
+      "games": 3300,
+      "wins": 1712,
+      "losses": 1304,
+      "draws": 284,
+      "score": 56.182,
+      "margin": 1.422
+    }
+  ]
+}

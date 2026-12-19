@@ -1,0 +1,83 @@
+{
+  "current": {
+    "pairs": [
+      [
+        "ember",
+        "tide"
+      ],
+      [
+        "tide",
+        "binary"
+      ]
+    ]
+  },
+  "lessShield": {
+    "cards": {
+      "dawn": {
+        "shieldGain": 3
+      }
+    },
+    "pairs": [
+      [
+        "ember",
+        "tide"
+      ],
+      [
+        "tide",
+        "binary"
+      ]
+    ]
+  },
+  "lessHealing": {
+    "cards": {
+      "dawn": {
+        "heal": 2
+      }
+    },
+    "pairs": [
+      [
+        "ember",
+        "tide"
+      ],
+      [
+        "tide",
+        "binary"
+      ]
+    ]
+  },
+  "both": {
+    "cards": {
+      "dawn": {
+        "heal": 2,
+        "shieldGain": 3
+      }
+    },
+    "pairs": [
+      [
+        "ember",
+        "tide"
+      ],
+      [
+        "tide",
+        "binary"
+      ]
+    ]
+  },
+  "cheaperHit": {
+    "cards": {
+      "comet": {
+        "power": 6
+      }
+    },
+    "pairs": [
+      [
+        "ember",
+        "tide"
+      ],
+      [
+        "tide",
+        "binary"
+      ]
+    ]
+  }
+}

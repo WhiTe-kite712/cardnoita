@@ -1,0 +1,284 @@
+{
+  "before": "V1-E3323021210210320",
+  "after": "V1-E2323021210210321",
+  "change": "普通子弹 -1、晨曦 +1",
+  "rank": "normal",
+  "results": {
+    "starter": {
+      "sample": {
+        "pairs": 20,
+        "start": 354001,
+        "gamesPerList": 120,
+        "before": {
+          "pct": 46.667,
+          "rows": [
+            {
+              "key": "ember",
+              "wins": 17,
+              "draws": 6,
+              "losses": 17,
+              "turns": 212,
+              "pct": 50
+            },
+            {
+              "key": "tide",
+              "wins": 17,
+              "draws": 2,
+              "losses": 21,
+              "turns": 313,
+              "pct": 45
+            },
+            {
+              "key": "binary",
+              "wins": 17,
+              "draws": 2,
+              "losses": 21,
+              "turns": 238,
+              "pct": 45
+            }
+          ]
+        },
+        "after": {
+          "pct": 55,
+          "rows": [
+            {
+              "key": "ember",
+              "wins": 17,
+              "draws": 2,
+              "losses": 21,
+              "turns": 228,
+              "pct": 45
+            },
+            {
+              "key": "tide",
+              "wins": 27,
+              "draws": 3,
+              "losses": 10,
+              "turns": 324,
+              "pct": 71.25
+            },
+            {
+              "key": "binary",
+              "wins": 18,
+              "draws": 3,
+              "losses": 19,
+              "turns": 249,
+              "pct": 48.75
+            }
+          ]
+        },
+        "change": 8.333,
+        "interval95": [
+          -1.651,
+          18.318
+        ]
+      },
+      "check": {
+        "pairs": 800,
+        "start": 1550101,
+        "gamesPerList": 4800,
+        "before": {
+          "pct": 50.938,
+          "rows": [
+            {
+              "key": "ember",
+              "wins": 702,
+              "draws": 196,
+              "losses": 702,
+              "turns": 8844,
+              "pct": 50
+            },
+            {
+              "key": "tide",
+              "wins": 790,
+              "draws": 143,
+              "losses": 667,
+              "turns": 12562,
+              "pct": 53.844
+            },
+            {
+              "key": "binary",
+              "wins": 714,
+              "draws": 139,
+              "losses": 747,
+              "turns": 9312,
+              "pct": 48.969
+            }
+          ]
+        },
+        "after": {
+          "pct": 54.646,
+          "rows": [
+            {
+              "key": "ember",
+              "wins": 760,
+              "draws": 195,
+              "losses": 645,
+              "turns": 9583,
+              "pct": 53.594
+            },
+            {
+              "key": "tide",
+              "wins": 867,
+              "draws": 120,
+              "losses": 613,
+              "turns": 14015,
+              "pct": 57.938
+            },
+            {
+              "key": "binary",
+              "wins": 764,
+              "draws": 149,
+              "losses": 687,
+              "turns": 10092,
+              "pct": 52.406
+            }
+          ]
+        },
+        "change": 3.708,
+        "interval95": [
+          1.961,
+          5.456
+        ]
+      }
+    },
+    "elite": {
+      "sample": {
+        "pairs": 20,
+        "start": 354001,
+        "gamesPerList": 120,
+        "before": {
+          "pct": 39.583,
+          "rows": [
+            {
+              "key": "sun",
+              "wins": 15,
+              "draws": 3,
+              "losses": 22,
+              "turns": 292,
+              "pct": 41.25
+            },
+            {
+              "key": "sea",
+              "wins": 13,
+              "draws": 2,
+              "losses": 25,
+              "turns": 345,
+              "pct": 35
+            },
+            {
+              "key": "fall",
+              "wins": 15,
+              "draws": 4,
+              "losses": 21,
+              "turns": 242,
+              "pct": 42.5
+            }
+          ]
+        },
+        "after": {
+          "pct": 39.583,
+          "rows": [
+            {
+              "key": "sun",
+              "wins": 15,
+              "draws": 3,
+              "losses": 22,
+              "turns": 303,
+              "pct": 41.25
+            },
+            {
+              "key": "sea",
+              "wins": 15,
+              "draws": 2,
+              "losses": 23,
+              "turns": 381,
+              "pct": 40
+            },
+            {
+              "key": "fall",
+              "wins": 13,
+              "draws": 4,
+              "losses": 23,
+              "turns": 252,
+              "pct": 37.5
+            }
+          ]
+        },
+        "change": 0,
+        "interval95": [
+          -12.257,
+          12.257
+        ]
+      },
+      "check": {
+        "pairs": 800,
+        "start": 1550101,
+        "gamesPerList": 4800,
+        "before": {
+          "pct": 43.146,
+          "rows": [
+            {
+              "key": "sun",
+              "wins": 552,
+              "draws": 180,
+              "losses": 868,
+              "turns": 11173,
+              "pct": 40.125
+            },
+            {
+              "key": "sea",
+              "wins": 661,
+              "draws": 121,
+              "losses": 818,
+              "turns": 13556,
+              "pct": 45.094
+            },
+            {
+              "key": "fall",
+              "wins": 632,
+              "draws": 151,
+              "losses": 817,
+              "turns": 9653,
+              "pct": 44.219
+            }
+          ]
+        },
+        "after": {
+          "pct": 43.344,
+          "rows": [
+            {
+              "key": "sun",
+              "wins": 556,
+              "draws": 149,
+              "losses": 895,
+              "turns": 12340,
+              "pct": 39.406
+            },
+            {
+              "key": "sea",
+              "wins": 698,
+              "draws": 108,
+              "losses": 794,
+              "turns": 15267,
+              "pct": 47
+            },
+            {
+              "key": "fall",
+              "wins": 624,
+              "draws": 148,
+              "losses": 828,
+              "turns": 10446,
+              "pct": 43.625
+            }
+          ]
+        },
+        "change": 0.198,
+        "interval95": [
+          -1.654,
+          2.05
+        ]
+      }
+    }
+  }
+}

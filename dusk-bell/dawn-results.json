@@ -1,0 +1,230 @@
+{
+  "n": 1550,
+  "start": 890001,
+  "tier": "plus",
+  "all": [
+    {
+      "test": "current",
+      "a": "ember",
+      "b": "tide",
+      "score": 51.6,
+      "ci": 1.67,
+      "turns": 7.7,
+      "draw": 9.06,
+      "early": 0,
+      "late": 3.87,
+      "rings": 73.24,
+      "para": 26.57,
+      "wait": 14.51
+    },
+    {
+      "test": "current",
+      "a": "tide",
+      "b": "binary",
+      "score": 50.82,
+      "ci": 1.71,
+      "turns": 8.4,
+      "draw": 7,
+      "early": 0,
+      "late": 9.94,
+      "rings": 55.92,
+      "para": 44.97,
+      "wait": 16.67
+    },
+    {
+      "test": "lessShield",
+      "a": "ember",
+      "b": "tide",
+      "score": 58.08,
+      "ci": 1.67,
+      "turns": 7.6,
+      "draw": 9.26,
+      "early": 0,
+      "late": 2.71,
+      "rings": 73.23,
+      "para": 26.2,
+      "wait": 14.52
+    },
+    {
+      "test": "lessShield",
+      "a": "tide",
+      "b": "binary",
+      "score": 44.18,
+      "ci": 1.67,
+      "turns": 8.2,
+      "draw": 6.81,
+      "early": 0,
+      "late": 8.58,
+      "rings": 55.73,
+      "para": 44.82,
+      "wait": 16.77
+    },
+    {
+      "test": "lessHealing",
+      "a": "ember",
+      "b": "tide",
+      "score": 58.47,
+      "ci": 1.65,
+      "turns": 7.6,
+      "draw": 8.61,
+      "early": 0,
+      "late": 2.9,
+      "rings": 73.43,
+      "para": 26.46,
+      "wait": 14.39
+    },
+    {
+      "test": "lessHealing",
+      "a": "tide",
+      "b": "binary",
+      "score": 44.44,
+      "ci": 1.67,
+      "turns": 8.2,
+      "draw": 6.35,
+      "early": 0,
+      "late": 8,
+      "rings": 56.05,
+      "para": 44.75,
+      "wait": 16.57
+    },
+    {
+      "test": "both",
+      "a": "ember",
+      "b": "tide",
+      "score": 64.89,
+      "ci": 1.63,
+      "turns": 7.4,
+      "draw": 8.74,
+      "early": 0,
+      "late": 1.9,
+      "rings": 73.64,
+      "para": 26.13,
+      "wait": 14.41
+    },
+    {
+      "test": "both",
+      "a": "tide",
+      "b": "binary",
+      "score": 37.56,
+      "ci": 1.61,
+      "turns": 8.1,
+      "draw": 6.87,
+      "early": 0,
+      "late": 7.06,
+      "rings": 56,
+      "para": 44.62,
+      "wait": 16.31
+    },
+    {
+      "test": "cheaperHit",
+      "a": "ember",
+      "b": "tide",
+      "score": 55.44,
+      "ci": 1.69,
+      "turns": 8.2,
+      "draw": 8.68,
+      "early": 0,
+      "late": 8.26,
+      "rings": 74.06,
+      "para": 27,
+      "wait": 14.91
+    },
+    {
+      "test": "cheaperHit",
+      "a": "tide",
+      "b": "binary",
+      "score": 46.1,
+      "ci": 1.68,
+      "turns": 8.9,
+      "draw": 6.13,
+      "early": 0,
+      "late": 19.06,
+      "rings": 57.14,
+      "para": 45.69,
+      "wait": 17.05
+    }
+  ],
+  "configs": {
+    "current": {
+      "pairs": [
+        [
+          "ember",
+          "tide"
+        ],
+        [
+          "tide",
+          "binary"
+        ]
+      ]
+    },
+    "lessShield": {
+      "cards": {
+        "dawn": {
+          "shieldGain": 3
+        }
+      },
+      "pairs": [
+        [
+          "ember",
+          "tide"
+        ],
+        [
+          "tide",
+          "binary"
+        ]
+      ]
+    },
+    "lessHealing": {
+      "cards": {
+        "dawn": {
+          "heal": 2
+        }
+      },
+      "pairs": [
+        [
+          "ember",
+          "tide"
+        ],
+        [
+          "tide",
+          "binary"
+        ]
+      ]
+    },
+    "both": {
+      "cards": {
+        "dawn": {
+          "heal": 2,
+          "shieldGain": 3
+        }
+      },
+      "pairs": [
+        [
+          "ember",
+          "tide"
+        ],
+        [
+          "tide",
+          "binary"
+        ]
+      ]
+    },
+    "cheaperHit": {
+      "cards": {
+        "comet": {
+          "power": 6
+        }
+      },
+      "pairs": [
+        [
+          "ember",
+          "tide"
+        ],
+        [
+          "tide",
+          "binary"
+        ]
+      ]
+    }
+  }
+}

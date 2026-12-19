@@ -1,0 +1,64 @@
+{
+  "numbers": {
+    "ember": 2,
+    "tide": 3,
+    "chorus": 8,
+    "half": false,
+    "aftershield": 0,
+    "copyLimit": 4,
+    "guardLimit": 25
+  },
+  "lists": {
+    "ember": {
+      "counts": {
+        "shot": 4,
+        "pierce": 3,
+        "comet": 3,
+        "echo": 2,
+        "fuse": 3,
+        "shield": 2,
+        "heal": 1,
+        "split": 1,
+        "scripture": 2,
+        "memory": 1,
+        "meditate": 1,
+        "recall": 1,
+        "respite": 1
+      }
+    },
+    "tide": {
+      "counts": {
+        "shot": 3,
+        "pierce": 3,
+        "shield": 3,
+        "mirror": 3,
+        "dawn": 2,
+        "heal": 2,
+        "comet": 2,
+        "echo": 1,
+        "scripture": 2,
+        "meditate": 1,
+        "recall": 1,
+        "memory": 1,
+        "respite": 1
+      }
+    },
+    "binary": {
+      "counts": {
+        "shot": 2,
+        "pierce": 2,
+        "split": 4,
+        "chorus": 4,
+        "echo": 3,
+        "mirror": 1,
+        "shield": 2,
+        "heal": 1,
+        "scripture": 2,
+        "meditate": 1,
+        "memory": 1,
+        "recall": 1,
+        "respite": 1
+      }
+    }
+  }
+}

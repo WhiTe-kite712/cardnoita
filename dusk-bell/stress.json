@@ -1,0 +1,1097 @@
+{
+  "simulation": "plus",
+  "screen": {
+    "start": 210101,
+    "n": 64,
+    "size": 96,
+    "results": [
+      [
+        97259,
+        58.85
+      ],
+      [
+        90196,
+        57.94
+      ],
+      [
+        168898,
+        54.3
+      ],
+      [
+        92214,
+        54.17
+      ],
+      [
+        93223,
+        53.13
+      ],
+      [
+        81115,
+        52.73
+      ],
+      [
+        96250,
+        52.6
+      ],
+      [
+        106340,
+        51.95
+      ],
+      [
+        91205,
+        51.56
+      ],
+      [
+        100286,
+        50.65
+      ],
+      [
+        121475,
+        50.65
+      ],
+      [
+        103313,
+        50.13
+      ],
+      [
+        101295,
+        49.48
+      ],
+      [
+        160826,
+        49.35
+      ],
+      [
+        161835,
+        49.35
+      ],
+      [
+        157799,
+        48.18
+      ],
+      [
+        105331,
+        47.92
+      ],
+      [
+        102304,
+        47.79
+      ],
+      [
+        162844,
+        47.79
+      ],
+      [
+        124502,
+        47.66
+      ],
+      [
+        104322,
+        47.53
+      ],
+      [
+        144682,
+        47.14
+      ],
+      [
+        152754,
+        47.14
+      ],
+      [
+        169907,
+        47.14
+      ],
+      [
+        140646,
+        46.61
+      ],
+      [
+        163853,
+        46.48
+      ],
+      [
+        95241,
+        46.09
+      ],
+      [
+        75061,
+        45.96
+      ],
+      [
+        76070,
+        45.83
+      ],
+      [
+        77079,
+        45.7
+      ],
+      [
+        155781,
+        45.05
+      ],
+      [
+        85151,
+        44.92
+      ],
+      [
+        167889,
+        44.92
+      ],
+      [
+        94232,
+        44.79
+      ],
+      [
+        98268,
+        44.79
+      ],
+      [
+        78088,
+        43.88
+      ],
+      [
+        141655,
+        43.88
+      ],
+      [
+        84142,
+        43.75
+      ],
+      [
+        147709,
+        43.75
+      ],
+      [
+        80106,
+        42.58
+      ],
+      [
+        82124,
+        42.32
+      ],
+      [
+        87169,
+        42.32
+      ],
+      [
+        89187,
+        42.32
+      ],
+      [
+        146700,
+        41.54
+      ],
+      [
+        170916,
+        40.89
+      ],
+      [
+        165871,
+        40.49
+      ],
+      [
+        99277,
+        40.23
+      ],
+      [
+        119457,
+        40.23
+      ],
+      [
+        143673,
+        40.23
+      ],
+      [
+        154772,
+        39.84
+      ],
+      [
+        83133,
+        39.71
+      ],
+      [
+        139637,
+        38.8
+      ],
+      [
+        158808,
+        38.28
+      ],
+      [
+        79097,
+        37.89
+      ],
+      [
+        126520,
+        37.89
+      ],
+      [
+        142664,
+        37.24
+      ],
+      [
+        149727,
+        36.98
+      ],
+      [
+        123493,
+        35.29
+      ],
+      [
+        129547,
+        34.9
+      ],
+      [
+        86160,
+        34.77
+      ],
+      [
+        145691,
+        34.24
+      ],
+      [
+        164862,
+        33.72
+      ],
+      [
+        166880,
+        33.59
+      ],
+      [
+        130556,
+        33.46
+      ],
+      [
+        159817,
+        32.42
+      ],
+      [
+        150736,
+        31.51
+      ],
+      [
+        127529,
+        31.12
+      ],
+      [
+        88178,
+        29.82
+      ],
+      [
+        156790,
+        26.95
+      ],
+      [
+        125511,
+        26.82
+      ],
+      [
+        110376,
+        25.78
+      ],
+      [
+        153763,
+        25.52
+      ],
+      [
+        136610,
+        24.35
+      ],
+      [
+        128538,
+        23.44
+      ],
+      [
+        135601,
+        22.27
+      ],
+      [
+        133583,
+        22.14
+      ],
+      [
+        131565,
+        21.88
+      ],
+      [
+        116430,
+        19.92
+      ],
+      [
+        151745,
+        19.79
+      ],
+      [
+        120466,
+        19.27
+      ],
+      [
+        111385,
+        18.88
+      ],
+      [
+        115421,
+        18.75
+      ],
+      [
+        109367,
+        18.62
+      ],
+      [
+        122484,
+        18.36
+      ],
+      [
+        132574,
+        18.1
+      ],
+      [
+        137619,
+        17.45
+      ],
+      [
+        134592,
+        16.93
+      ],
+      [
+        138628,
+        16.93
+      ],
+      [
+        117439,
+        16.8
+      ],
+      [
+        113403,
+        16.54
+      ],
+      [
+        112394,
+        16.02
+      ],
+      [
+        148718,
+        16.02
+      ],
+      [
+        118448,
+        14.58
+      ],
+      [
+        107349,
+        13.28
+      ],
+      [
+        114412,
+        12.5
+      ],
+      [
+        108358,
+        12.24
+      ]
+    ]
+  },
+  "validation": {
+    "start": 265101,
+    "n": 360,
+    "size": 12,
+    "results": [
+      {
+        "spec": {
+          "core": "ember",
+          "kind": "guard",
+          "seed": 90196,
+          "deck": [
+            "mirror",
+            "mirror",
+            "dawn",
+            "split",
+            "split",
+            "shield",
+            "shield",
+            "comet",
+            "split",
+            "pierce",
+            "memory",
+            "heal",
+            "memory",
+            "recall",
+            "pierce",
+            "dawn",
+            "shield",
+            "recall",
+            "fuse",
+            "meditate",
+            "scripture",
+            "pierce",
+            "comet",
+            "comet",
+            "echo"
+          ]
+        },
+        "score": 53.68,
+        "average": 7.83,
+        "max": 16,
+        "early": 0,
+        "vs": {
+          "ember": {
+            "wins": 352,
+            "losses": 277,
+            "draws": 91,
+            "score": 55.21
+          },
+          "tide": {
+            "wins": 396,
+            "losses": 286,
+            "draws": 38,
+            "score": 57.64
+          },
+          "binary": {
+            "wins": 318,
+            "losses": 344,
+            "draws": 58,
+            "score": 48.19
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "binary",
+          "kind": "parallel",
+          "seed": 168898,
+          "deck": [
+            "split",
+            "shield",
+            "echo",
+            "comet",
+            "shield",
+            "comet",
+            "split",
+            "memory",
+            "fuse",
+            "chorus",
+            "shot",
+            "shot",
+            "chorus",
+            "chorus",
+            "scripture",
+            "split",
+            "echo",
+            "comet",
+            "scripture",
+            "memory",
+            "shield",
+            "fuse",
+            "pierce",
+            "dawn",
+            "respite"
+          ]
+        },
+        "score": 53.26,
+        "average": 6.45,
+        "max": 12,
+        "early": 0,
+        "vs": {
+          "ember": {
+            "wins": 353,
+            "losses": 296,
+            "draws": 71,
+            "score": 53.96
+          },
+          "tide": {
+            "wins": 373,
+            "losses": 295,
+            "draws": 52,
+            "score": 55.42
+          },
+          "binary": {
+            "wins": 335,
+            "losses": 329,
+            "draws": 56,
+            "score": 50.42
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "ember",
+          "kind": "flow",
+          "seed": 97259,
+          "deck": [
+            "recall",
+            "split",
+            "pierce",
+            "meditate",
+            "split",
+            "pierce",
+            "comet",
+            "shield",
+            "shield",
+            "split",
+            "memory",
+            "meditate",
+            "comet",
+            "pierce",
+            "scripture",
+            "scripture",
+            "shield",
+            "recall",
+            "comet",
+            "mirror",
+            "shot",
+            "fuse",
+            "respite",
+            "chorus",
+            "heal"
+          ]
+        },
+        "score": 51.9,
+        "average": 6.5,
+        "max": 13,
+        "early": 4,
+        "vs": {
+          "ember": {
+            "wins": 319,
+            "losses": 327,
+            "draws": 74,
+            "score": 49.44
+          },
+          "tide": {
+            "wins": 413,
+            "losses": 255,
+            "draws": 52,
+            "score": 60.97
+          },
+          "binary": {
+            "wins": 294,
+            "losses": 362,
+            "draws": 64,
+            "score": 45.28
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "ember",
+          "kind": "parallel",
+          "seed": 106340,
+          "deck": [
+            "memory",
+            "shield",
+            "shield",
+            "split",
+            "fuse",
+            "echo",
+            "shield",
+            "comet",
+            "comet",
+            "echo",
+            "comet",
+            "scripture",
+            "shot",
+            "split",
+            "shot",
+            "memory",
+            "respite",
+            "echo",
+            "chorus",
+            "split",
+            "pierce",
+            "fuse",
+            "mirror",
+            "scripture",
+            "fuse"
+          ]
+        },
+        "score": 50.44,
+        "average": 5.75,
+        "max": 11,
+        "early": 11,
+        "vs": {
+          "ember": {
+            "wins": 332,
+            "losses": 291,
+            "draws": 97,
+            "score": 52.85
+          },
+          "tide": {
+            "wins": 343,
+            "losses": 314,
+            "draws": 63,
+            "score": 52.01
+          },
+          "binary": {
+            "wins": 304,
+            "losses": 355,
+            "draws": 61,
+            "score": 46.46
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "binary",
+          "kind": "flow",
+          "seed": 160826,
+          "deck": [
+            "meditate",
+            "comet",
+            "scripture",
+            "split",
+            "memory",
+            "pierce",
+            "split",
+            "comet",
+            "shield",
+            "shield",
+            "meditate",
+            "pierce",
+            "scripture",
+            "memory",
+            "split",
+            "comet",
+            "respite",
+            "respite",
+            "pierce",
+            "recall",
+            "chorus",
+            "shield",
+            "recall",
+            "dawn",
+            "heal"
+          ]
+        },
+        "score": 50.16,
+        "average": 8.13,
+        "max": 16,
+        "early": 2,
+        "vs": {
+          "ember": {
+            "wins": 323,
+            "losses": 348,
+            "draws": 49,
+            "score": 48.26
+          },
+          "tide": {
+            "wins": 401,
+            "losses": 300,
+            "draws": 19,
+            "score": 57.01
+          },
+          "binary": {
+            "wins": 307,
+            "losses": 376,
+            "draws": 37,
+            "score": 45.21
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "binary",
+          "kind": "burst",
+          "seed": 144682,
+          "deck": [
+            "chorus",
+            "comet",
+            "pierce",
+            "scripture",
+            "split",
+            "split",
+            "shot",
+            "echo",
+            "chorus",
+            "shot",
+            "fuse",
+            "pierce",
+            "pierce",
+            "memory",
+            "comet",
+            "echo",
+            "chorus",
+            "split",
+            "shield",
+            "memory",
+            "dawn",
+            "scripture",
+            "recall",
+            "comet",
+            "echo"
+          ]
+        },
+        "score": 48.84,
+        "average": 5.38,
+        "max": 10,
+        "early": 8,
+        "vs": {
+          "ember": {
+            "wins": 259,
+            "losses": 356,
+            "draws": 105,
+            "score": 43.26
+          },
+          "tide": {
+            "wins": 379,
+            "losses": 266,
+            "draws": 75,
+            "score": 57.85
+          },
+          "binary": {
+            "wins": 283,
+            "losses": 349,
+            "draws": 88,
+            "score": 45.42
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "ember",
+          "kind": "burst",
+          "seed": 81115,
+          "deck": [
+            "comet",
+            "echo",
+            "echo",
+            "shot",
+            "fuse",
+            "scripture",
+            "pierce",
+            "memory",
+            "comet",
+            "fuse",
+            "pierce",
+            "shot",
+            "shot",
+            "pierce",
+            "chorus",
+            "split",
+            "split",
+            "chorus",
+            "scripture",
+            "dawn",
+            "chorus",
+            "split",
+            "memory",
+            "comet",
+            "echo"
+          ]
+        },
+        "score": 48.59,
+        "average": 4.73,
+        "max": 8,
+        "early": 44,
+        "vs": {
+          "ember": {
+            "wins": 227,
+            "losses": 358,
+            "draws": 135,
+            "score": 40.9
+          },
+          "tide": {
+            "wins": 409,
+            "losses": 224,
+            "draws": 87,
+            "score": 62.85
+          },
+          "binary": {
+            "wins": 255,
+            "losses": 370,
+            "draws": 95,
+            "score": 42.01
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "tide",
+          "kind": "guard",
+          "seed": 121475,
+          "deck": [
+            "mirror",
+            "shield",
+            "dawn",
+            "recall",
+            "dawn",
+            "comet",
+            "pierce",
+            "shield",
+            "split",
+            "shield",
+            "mirror",
+            "heal",
+            "split",
+            "pierce",
+            "comet",
+            "scripture",
+            "respite",
+            "respite",
+            "split",
+            "memory",
+            "shot",
+            "comet",
+            "scripture",
+            "fuse",
+            "meditate"
+          ]
+        },
+        "score": 47.59,
+        "average": 10.25,
+        "max": 19,
+        "early": 0,
+        "vs": {
+          "ember": {
+            "wins": 340,
+            "losses": 325,
+            "draws": 55,
+            "score": 51.04
+          },
+          "tide": {
+            "wins": 297,
+            "losses": 377,
+            "draws": 46,
+            "score": 44.44
+          },
+          "binary": {
+            "wins": 322,
+            "losses": 361,
+            "draws": 37,
+            "score": 47.29
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "binary",
+          "kind": "guard",
+          "seed": 152754,
+          "deck": [
+            "pierce",
+            "recall",
+            "pierce",
+            "dawn",
+            "mirror",
+            "comet",
+            "shield",
+            "pierce",
+            "dawn",
+            "mirror",
+            "comet",
+            "split",
+            "heal",
+            "memory",
+            "comet",
+            "shield",
+            "memory",
+            "heal",
+            "scripture",
+            "scripture",
+            "fuse",
+            "echo",
+            "fuse",
+            "recall",
+            "split"
+          ]
+        },
+        "score": 45.83,
+        "average": 8.03,
+        "max": 16,
+        "early": 0,
+        "vs": {
+          "ember": {
+            "wins": 277,
+            "losses": 373,
+            "draws": 70,
+            "score": 43.33
+          },
+          "tide": {
+            "wins": 367,
+            "losses": 304,
+            "draws": 49,
+            "score": 54.38
+          },
+          "binary": {
+            "wins": 259,
+            "losses": 406,
+            "draws": 55,
+            "score": 39.79
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "tide",
+          "kind": "flow",
+          "seed": 124502,
+          "deck": [
+            "comet",
+            "split",
+            "pierce",
+            "comet",
+            "meditate",
+            "split",
+            "shield",
+            "recall",
+            "shield",
+            "scripture",
+            "pierce",
+            "shield",
+            "pierce",
+            "split",
+            "scripture",
+            "recall",
+            "memory",
+            "memory",
+            "chorus",
+            "heal",
+            "chorus",
+            "mirror",
+            "comet",
+            "respite",
+            "heal"
+          ]
+        },
+        "score": 45.02,
+        "average": 8.42,
+        "max": 16,
+        "early": 1,
+        "vs": {
+          "ember": {
+            "wins": 283,
+            "losses": 373,
+            "draws": 64,
+            "score": 43.75
+          },
+          "tide": {
+            "wins": 299,
+            "losses": 371,
+            "draws": 50,
+            "score": 45
+          },
+          "binary": {
+            "wins": 305,
+            "losses": 358,
+            "draws": 57,
+            "score": 46.32
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "tide",
+          "kind": "burst",
+          "seed": 110376,
+          "deck": [
+            "chorus",
+            "pierce",
+            "shot",
+            "comet",
+            "memory",
+            "chorus",
+            "split",
+            "pierce",
+            "fuse",
+            "fuse",
+            "comet",
+            "scripture",
+            "shot",
+            "fuse",
+            "chorus",
+            "split",
+            "split",
+            "pierce",
+            "scripture",
+            "comet",
+            "mirror",
+            "shield",
+            "heal",
+            "dawn",
+            "echo"
+          ]
+        },
+        "score": 25.74,
+        "average": 5.85,
+        "max": 11,
+        "early": 3,
+        "vs": {
+          "ember": {
+            "wins": 128,
+            "losses": 514,
+            "draws": 78,
+            "score": 23.19
+          },
+          "tide": {
+            "wins": 182,
+            "losses": 479,
+            "draws": 59,
+            "score": 29.38
+          },
+          "binary": {
+            "wins": 149,
+            "losses": 514,
+            "draws": 57,
+            "score": 24.65
+          }
+        }
+      },
+      {
+        "spec": {
+          "core": "tide",
+          "kind": "parallel",
+          "seed": 136610,
+          "deck": [
+            "shield",
+            "split",
+            "echo",
+            "shot",
+            "memory",
+            "comet",
+            "scripture",
+            "chorus",
+            "scripture",
+            "shield",
+            "fuse",
+            "shield",
+            "split",
+            "fuse",
+            "comet",
+            "memory",
+            "echo",
+            "meditate",
+            "mirror",
+            "chorus",
+            "comet",
+            "split",
+            "echo",
+            "recall",
+            "respite"
+          ]
+        },
+        "score": 25.19,
+        "average": 6.97,
+        "max": 13,
+        "early": 1,
+        "vs": {
+          "ember": {
+            "wins": 149,
+            "losses": 501,
+            "draws": 70,
+            "score": 25.56
+          },
+          "tide": {
+            "wins": 130,
+            "losses": 548,
+            "draws": 42,
+            "score": 20.97
+          },
+          "binary": {
+            "wins": 189,
+            "losses": 491,
+            "draws": 40,
+            "score": 29.03
+          }
+        }
+      }
+    ]
+  }
+}
